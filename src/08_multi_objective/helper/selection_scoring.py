@@ -175,6 +175,7 @@ def annotate_candidates(
 
     annotated["predicted_viability_percent"] = viability.mean
     viability_std = np.asarray(viability.std, dtype=float)
+    annotated["viability_std_latent"] = viability_std
     in_support = np.ones(len(annotated), dtype=bool)
     cap_percentile = float(
         nested_get(
@@ -195,6 +196,7 @@ def annotate_candidates(
                 np.minimum(viability_std, viability_cap),
             )
     annotated["viability_std"] = viability_std
+    annotated["viability_std_acquisition"] = viability_std
     annotated["viability_ucb"] = viability.mean + kappa_v * viability_std
     annotated["predicted_critical_axial_load_N_per_needle"] = critical_load.mean
     critical_load_std = np.asarray(critical_load.std, dtype=float)

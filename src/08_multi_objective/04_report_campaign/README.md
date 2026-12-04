@@ -66,9 +66,11 @@ Each completed round has `reports/tables/interval_scores.csv` and an Interval
 scores section in `reports/prospective_evaluation_summary.txt`. The round report
 includes eligible cases for that phase and records forecast provenance. Rounds 1
 and 2 carry their reconstructed and supplementary labels. The cumulative
-`reports/prospective/tables/interval_scores.csv` pools eligible formal
-full-mechanics cases, with one score per formulation and round. Its round-level
-rows show how much the score varies across batches.
+`reports/prospective/tables/interval_scores.csv` contains one row per formal
+round, endpoint and interval type with eligible cases. Pooled rows summarize
+all formal viability cases (`FORMAL_COHORT`), each recorded viability strategy
+(`STRATEGY_*`), and the full-mechanics phase (`FULL_MECHANICS`). Each scored
+formulation contributes once per round within its pool.
 
 For a prediction interval with bounds `L` and `U` and measured value `y`, the
 nominal 95% interval score is
@@ -88,10 +90,11 @@ for terminal compression resistance in nominal N per loaded needle. For
 example, an interval of 0.40–0.80 N per loaded needle scores 2.40 when the
 measured value is 0.85. The width is 0.40 and the miss adds 2.00.
 
-`proposal` uses the archived proposal bounds as reported. Some viability bounds
-extend outside 0–100%, and the score can exceed 100 percentage points.
-`future_batch` uses the archived pre-measurement viability band for the
-production strategy, matched to the proposal point forecast. `n_eligible`
+`proposal` retains the historical viability scoring band and the issued
+mechanical interval. The primary viability interval, `future_batch`, comes
+from the issued next-batch forecast or its verified pre-measurement archive
+for the selected strategy. Some bounds extend beyond 0–100% and the score can
+exceed 100 percentage points. `n_eligible`
 counts evaluable forecast and measurement pairs. `n_scored` counts pairs with
 usable bounds. Blank scores indicate unavailable intervals. Compare interval
 scores at the same nominal level, for the same endpoint and protocol, on the

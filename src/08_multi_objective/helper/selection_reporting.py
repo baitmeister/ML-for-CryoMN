@@ -373,6 +373,9 @@ def _write_summary(
                 if pd.notna(predicted_viability)
                 else "viability=UNKNOWN"
             )
+            lower, upper = (row.get(name, np.nan) for name in ("viability_pi95_lower", "viability_pi95_upper"))
+            if pd.notna(predicted_viability) and pd.notna(lower) and pd.notna(upper):
+                viability_part += f" (next-batch 95% interval {lower:.2f} to {upper:.2f}%)"
         parts = [
             f"#{int(row['selection_rank'])}",
             f"candidate_id={row['candidate_id']}",
@@ -406,14 +409,14 @@ def _write_summary(
                 errors="coerce",
             )
             raw_std = pd.to_numeric(
-                row.get("raw_surrogate_viability_std"),
+                row.get("viability_std_latent"),
                 errors="coerce",
             )
             diagnostic = ""
             if is_unknown_viability_status(prediction_status) and pd.notna(raw_mean):
                 diagnostic = f"; raw surrogate diagnostic={float(raw_mean):.1f}%"
                 if pd.notna(raw_std):
-                    diagnostic += f" ± {float(raw_std):.1f}%"
+                    diagnostic += f" (latent SD {float(raw_std):.1f} pp)"
                 diagnostic += " (not a public prediction)"
             lines.append(
                 f"  viability note: {prediction_reason}{diagnostic}"

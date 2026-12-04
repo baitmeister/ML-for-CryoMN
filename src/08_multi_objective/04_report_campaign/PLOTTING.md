@@ -18,9 +18,9 @@ The diagnostic intact classifier is distinct from the empirical combination prob
 
 ## Uncertainty and color
 
-Signed error is prediction minus observation. Interval width is the full nominal 95% model interval in percentage points: wider means less precise. Coverage tests whether those intervals actually contain later results. These answer different questions; a wide interval can cover an inaccurate central prediction. Coverage shading uses descriptive Wilson intervals, not a dependence-adjusted guarantee for an adaptive campaign.
+Signed error is prediction minus observation. Viability interval width is the distance in percentage points between the frozen next-batch bounds. Coverage counts the measured formulation means inside those bounds. A case with a point forecast and no verified interval contributes to the error panel only. The shaded bands show descriptive Wilson intervals for coverage.
 
-Each completed round and the cumulative full-mechanics report write `tables/interval_scores.csv`. The [reporting README](README.md#interval-scoring) explains the scores, the forecast sources and a historical benchmark for each endpoint.
+Each completed round and the cumulative campaign report write `tables/interval_scores.csv`. For pool definitions, forecast sources and historical benchmarks, see the [reporting README](README.md#interval-scoring).
 
 `tables/viability_segments.csv` gives pooled full-mechanics metrics and an exploratory split at 40% measured viability. An absolute error of at most 10 percentage points counts as a hit. The split describes where the model missed after measurements arrived. Each segment's R² uses that segment's observed mean as its reference.
 

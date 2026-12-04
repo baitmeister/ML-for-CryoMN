@@ -634,11 +634,12 @@ def _working_outputs(options, batch_id, round_paths, candidates, summary, metada
 
 
 def _publish_working(options, batch_id, round_paths, input_hashes):
+    from .viability_intervals import working_lab_summary
     working = Path(options.output_dir) / 'next_round_candidates.csv'
     guards = {**input_hashes, str(working.resolve()): file_hash(working)}
     outputs = _working_outputs(
         options, batch_id, round_paths, round_paths.proposal_csv.read_bytes(),
-        round_paths.proposal_summary.read_bytes(), round_paths.proposal_metadata.read_bytes(),
+        working_lab_summary(round_paths.round_dir), round_paths.proposal_metadata.read_bytes(),
         (round_paths.proposal_dir / 'selection_state/total_candidate_pool.csv').read_bytes())
     # Only restore missing/stale mutable exports; frozen artifacts are never regenerated.
     outputs = [(p, data, frozen) for p, data, frozen in outputs if file_hash(p) != digest_bytes(data)]

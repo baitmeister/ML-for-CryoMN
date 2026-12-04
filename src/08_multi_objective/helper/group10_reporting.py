@@ -77,6 +77,7 @@ def additional_reports(observations, prospective_table, results_root, output_dir
             e=valid.prediction_mean-valid.observed_mean;spread=((valid.observed_mean-valid.observed_mean.mean())**2).sum()
             cohorts.append({'endpoint':keys[0],'cohort':keys[1],'mechanical_definition_id':keys[2],'n':len(valid),'mae':e.abs().mean(),'bias':e.mean(),
                 'rmse':np.sqrt((e**2).mean()),'r2':1-(e**2).sum()/spread if spread>0 and len(valid)>1 else None,
+                'n_interval_scored':valid.interval_95_covered.notna().sum(),
                 'interval_95_coverage':pd.to_numeric(valid.interval_95_covered,errors='coerce').mean(),
                 'interval_95_width':(valid.interval_95_upper-valid.interval_95_lower).mean()})
     pd.DataFrame(cohorts).to_csv(out/'diagnostic_cohorts.csv',index=False)

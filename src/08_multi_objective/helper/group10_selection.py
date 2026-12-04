@@ -285,5 +285,11 @@ def apply_group10(result, formulations, observations, registry, optimization, co
     metadata['mechanical_policy']=meta
     if not reference.empty:
         metadata['mechanics_transition']['anchor_selection']={'enabled':False,'selected':False,'reason':('Recurring reference supersedes one-time anchor' if config['reference']['mechanical'] else 'Group 11+ uses four experimental mechanical slots; the reference is viability-only and no mechanical anchor is reserved')}
+    from .viability_intervals import add_selected_intervals, FIELDS
+    strategy = optimization.get("gp_strategy_decision", {}).get("viability_strategy", "current")
+    add_selected_intervals(slate, models, registry.feature_names, strategy, f"ROUND_{round_number:03d}")
+    if not mechanical.empty:
+        forecasts = slate.set_index("candidate_id")[FIELDS]
+        mechanical[FIELDS] = forecasts.loc[mechanical.candidate_id].to_numpy()
     return replace(result,viability_screen=slate,mechanical_tests=mechanical,
                    candidate_pool=pd.concat([ordinary,extra],ignore_index=True),metadata=metadata)

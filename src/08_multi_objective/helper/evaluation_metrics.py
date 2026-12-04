@@ -22,6 +22,7 @@ from .feasibility import annotate_feasibility
 from .models import build_training_frame, train_endpoint_models, paired_objective_frame
 from .paths import RESULTS_V2_DIR
 from .registry import IngredientRegistry
+from .viability_intervals import archived_intervals, FIELDS, SOURCE
 
 PROSPECTIVE_TABLE_COLUMNS = [
     "evaluation_policy_version",
@@ -40,6 +41,11 @@ PROSPECTIVE_TABLE_COLUMNS = [
     "metric_type",
     "prediction_mean",
     "prediction_std",
+    *FIELDS,
+    "proposal_prediction_std",
+    "proposal_interval_95_lower",
+    "proposal_interval_95_upper",
+    "proposal_interval_95_covered",
     "observed_mean",
     "observed_unit",
     "replicate_count",
@@ -75,6 +81,8 @@ METRIC_COLUMNS = [
     "bias",
     "r2",
     "interval_95_coverage",
+    "n_interval_scored",
+    "n_interval_covered",
     "interval_95_mean_width",
     "interval_95_median_width",
     "brier_score",
@@ -548,6 +556,7 @@ def build_round_prospective_table(
     validate_completed_against_proposal(paths.completed_csv, proposal_path)
 
     proposal = pd.read_csv(proposal_path)
+    viability_intervals = archived_intervals(paths.round_dir, proposal)
     completed = pd.read_csv(paths.completed_csv)
     observations = observations.copy()
     if "batch_id" not in observations.columns:
@@ -590,7 +599,7 @@ def build_round_prospective_table(
     )
 
     rows: list[dict[str, object]] = []
-    for _, proposal_row in proposal.iterrows():
+    for index, proposal_row in proposal.iterrows():
         candidate_id = str(proposal_row["candidate_id"])
         formulation_id = str(proposal_row["formulation_id"])
         for endpoint, definition in endpoint_config.items():
@@ -606,6 +615,11 @@ def build_round_prospective_table(
                 "prediction_std_column",
                 "prediction_std_fallback_columns",
             )
+            viability = endpoint == "viability_percent"
+            proposal_std = prediction_std
+            forecast = viability_intervals.loc[index] if viability else {}
+            if viability:
+                prediction_std = _numeric(forecast["viability_std_future"])
             endpoint_observations = round_observations[
                 (round_observations["formulation_id"].astype(str) == formulation_id)
                 & (round_observations["endpoint"].astype(str) == str(endpoint))
@@ -660,6 +674,7 @@ def build_round_prospective_table(
             interval_lower = None
             interval_upper = None
             interval_covered = None
+            proposal_lower = proposal_upper = proposal_covered = None
             brier_score = None
             classification_correct = None
             metric_type = str(definition.get("metric_type", "continuous"))
@@ -667,10 +682,17 @@ def build_round_prospective_table(
                 signed_error = prediction_mean - observed_mean
                 absolute_error = abs(signed_error)
                 squared_error = signed_error**2
+                if proposal_std is not None and proposal_std > 0 and viability and forecast[SOURCE] != "reference_control":
+                    proposal_lower = prediction_mean - interval_z * proposal_std
+                    proposal_upper = prediction_mean + interval_z * proposal_std
+                    proposal_covered = bool(proposal_lower <= observed_mean <= proposal_upper)
                 if prediction_std is not None and prediction_std > 0:
                     standardized_residual = signed_error / prediction_std
-                    interval_lower = prediction_mean - interval_z * prediction_std
-                    interval_upper = prediction_mean + interval_z * prediction_std
+                if viability and pd.notna(forecast["viability_pi95_lower"]):
+                    interval_lower, interval_upper = forecast["viability_pi95_lower"], forecast["viability_pi95_upper"]
+                elif not viability and prediction_std is not None and prediction_std > 0:
+                    interval_lower, interval_upper = prediction_mean - interval_z * prediction_std, prediction_mean + interval_z * prediction_std
+                if interval_lower is not None:
                     interval_covered = bool(
                         interval_lower <= observed_mean <= interval_upper
                     )
@@ -699,6 +721,11 @@ def build_round_prospective_table(
                     "metric_type": metric_type,
                     "prediction_mean": prediction_mean,
                     "prediction_std": prediction_std,
+                    **dict(forecast),
+                    "proposal_prediction_std": proposal_std if viability and forecast[SOURCE] != "reference_control" else None,
+                    "proposal_interval_95_lower": proposal_lower,
+                    "proposal_interval_95_upper": proposal_upper,
+                    "proposal_interval_95_covered": proposal_covered,
                     "observed_mean": observed_mean,
                     "observed_unit": unit,
                     "replicate_count": _replicate_count(endpoint_observations),
@@ -747,6 +774,7 @@ def _metric_row(
     predicted = predicted[valid]
     n_evaluated = int(len(actual))
     n_proposed = int(len(frame))
+    n_interval_scored = n_interval_covered = 0
 
     mae = rmse = bias = r2 = coverage = mean_width = median_width = brier = accuracy = np.nan
     if n_evaluated:
@@ -764,6 +792,8 @@ def _metric_row(
             covered = eligible.loc[valid, "interval_95_covered"].dropna()
             if not covered.empty:
                 coverage = float(covered.astype(bool).mean())
+                n_interval_scored = len(covered)
+                n_interval_covered = int(covered.astype(bool).sum())
             interval_lower = pd.to_numeric(
                 eligible.loc[valid, "interval_95_lower"],
                 errors="coerce",
@@ -803,6 +833,8 @@ def _metric_row(
         "bias": bias,
         "r2": r2,
         "interval_95_coverage": coverage,
+        "n_interval_scored": n_interval_scored,
+        "n_interval_covered": n_interval_covered,
         "interval_95_mean_width": mean_width,
         "interval_95_median_width": median_width,
         "brier_score": brier,
@@ -877,6 +909,8 @@ def summarize_prospective_metrics(table: pd.DataFrame) -> pd.DataFrame:
                         "bias": np.nan,
                         "r2": np.nan,
                         "interval_95_coverage": np.nan,
+                        "n_interval_scored": 0,
+                        "n_interval_covered": 0,
                         "interval_95_mean_width": np.nan,
                         "interval_95_median_width": np.nan,
                         "brier_score": np.nan,

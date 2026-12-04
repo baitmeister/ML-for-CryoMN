@@ -237,7 +237,7 @@ def _trust_table(prospective: pd.DataFrame) -> pd.DataFrame:
         )
     valid_std = viability.dropna(subset=["prediction_std"])
     for nominal in (0.50, 0.68, 0.80, 0.90, 0.95):
-        z_value = norm.ppf((1.0 + nominal) / 2.0)
+        z_value = 1.96 if nominal == .95 else norm.ppf((1.0 + nominal) / 2.0)
         covered = (
             (valid_std["observed_mean"] >= valid_std["prediction_mean"] - z_value * valid_std["prediction_std"])
             & (valid_std["observed_mean"] <= valid_std["prediction_mean"] + z_value * valid_std["prediction_std"])
@@ -292,7 +292,7 @@ def _decision_table(candidates: pd.DataFrame) -> pd.DataFrame:
     frame = candidates.copy()
     defaults = {"selection_rank": np.nan, "candidate_id": "", "formulation_id": "",
                 "viability_prediction_status": "unknown_unrecorded", "predicted_viability_percent": np.nan,
-                "viability_std": np.nan, "selection_role": "", "recommendation_type": "",
+                "viability_std_future": np.nan, "selection_role": "", "recommendation_type": "",
                 "empirical_combination_pass_probability": np.nan, "support_status": "",
                 "candidate_origin": "unrecorded", "mechanical_test_recommended": None,
                 "mechanical_selection_rank": np.nan, "mechanical_transition_role": ""}
@@ -306,7 +306,7 @@ def _decision_table(candidates: pd.DataFrame) -> pd.DataFrame:
         frame["predicted_viability_percent"], errors="coerce"
     ).where(reportable)
     frame["public_viability_std"] = pd.to_numeric(
-        frame["viability_std"], errors="coerce"
+        frame["viability_std_future"], errors="coerce"
     ).where(reportable)
     columns = [
         "selection_rank",

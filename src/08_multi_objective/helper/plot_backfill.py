@@ -7,6 +7,7 @@ import shutil
 import tempfile
 import pandas as pd
 from PIL import Image
+from .viability_intervals import reported_proposal
 from .plot_reporting import (read_strategy_decisions, write_decision, write_pareto, write_diagnostics,
                              write_prospective, diagnostic_inputs, ENDPOINTS)
 
@@ -83,6 +84,7 @@ def restyle_existing(results_root,include_publication_summary=False,round_id=Non
             candidates=pd.read_csv(proposal)
             required={'selection_rank','mechanical_test_recommended','mechanical_selection_rank','empirical_combination_pass_probability'}
             if required.issubset(candidates.columns):
+                candidates=reported_proposal(directory)
                 render(directory/'proposal/plots',lambda dest:write_decision(candidates,dest),[proposal])
             else:records.append({'destination':str((directory/'proposal/plots').relative_to(root)),'status':'skipped','reason':'Frozen proposal lacks active empirical probability or mechanical assignments; old plot preserved.'})
         report=directory/'reports'
@@ -93,7 +95,7 @@ def restyle_existing(results_root,include_publication_summary=False,round_id=Non
                 records.append({'destination':str(report.relative_to(root)),'status':'skipped','reason':'Prospective archive does not contain exactly its declared round.'})
                 continue
             observed=archived_observations(table)
-            render(report/'plots',lambda dest:write_prospective(observed,table,metrics,pd.DataFrame(),dest,directory.name+' only; archived frozen evidence',strategy_decisions=decisions),[source,metric])
+            render(report/'plots',lambda dest:write_prospective(observed,table,metrics,pd.DataFrame(),dest,directory.name+' only; archived frozen evidence',strategy_decisions=decisions,results_root=root),[source,metric])
             # Trade-off is explicitly single-round evidence; no inference about older/literature data.
             render(report/'plots',lambda dest:write_pareto(pd.DataFrame(),observed,pd.DataFrame(),dest,context=directory.name+' only; archived observations'),[source])
         else:records.append({'destination':str(report.relative_to(root)),'status':'skipped','reason':'No stored prospective table and metrics; historical reports preserved.'})
@@ -130,9 +132,13 @@ def restyle_existing(results_root,include_publication_summary=False,round_id=Non
             table=pd.read_csv(source);metrics=pd.read_csv(metric);observed=archived_observations(table)
             proposal=root/'next_round/next_round_candidates.csv'
             candidates=pd.read_csv(proposal) if proposal.exists() else pd.DataFrame()
+            if not candidates.empty and candidates.batch_id.nunique() == 1:
+                frozen_dir = root / "rounds" / str(candidates.batch_id.iloc[0])
+                if (frozen_dir / "proposal/proposal.csv").is_file():
+                    candidates = reported_proposal(frozen_dir)
             sources=[source,metric]+([proposal] if proposal.exists() else [])
             refresh_publication = include_publication_summary or (report/'plots/publication_summary.png').is_file()
-            render(report/'plots',lambda dest:write_prospective(observed,table,metrics,candidates,dest,'Cumulative campaign; archived frozen evidence',refresh_publication,strategy_decisions=decisions),sources)
+            render(report/'plots',lambda dest:write_prospective(observed,table,metrics,candidates,dest,'Cumulative campaign; archived frozen evidence',refresh_publication,strategy_decisions=decisions,results_root=root),sources)
             render(root/'reports/plots',lambda dest:write_pareto(pd.DataFrame(),observed,candidates,dest,context='Cumulative campaign; archived observations and current proposal'),sources)
     # New index, rather than rewriting scientific summaries or their historical provenance.
     for directory in {root/record['destination'] for record in records if record['status']=='refreshed'}:

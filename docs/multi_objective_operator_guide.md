@@ -246,8 +246,18 @@ diagnostics. All batches of one formulation stay in the same fold.
 
 `prospective_*` artifacts compare frozen proposal-time predictions with
 measurements without retraining. Round summaries report eligible, passed,
-failed and missing measurements explicitly. Interval coverage is paired with
-interval width.
+failed and missing measurements explicitly. For viability, the 95% lab interval
+describes the observed formulation mean in the next biological batch.
+`viability_std_latent` measures uncertainty about the expected recipe response.
+`viability_std_acquisition` is the SD used to score candidates.
+`viability_std_future` includes next-batch and residual uncertainty. The lab bounds are
+`viability_pi95_lower` and `viability_pi95_upper` in percent.
+
+The 4 December 2026 correction replaced the historical scoring SD in prospective
+viability coverage. Reports give the number of verified intervals separately from
+the number of point forecasts. Round 21's issued worksheet is frozen. Read its
+corrected bounds in the working summary or the round's
+`reports/tables/lab_viability_forecasts.csv`.
 
 To regenerate reports without ingestion or candidate selection:
 

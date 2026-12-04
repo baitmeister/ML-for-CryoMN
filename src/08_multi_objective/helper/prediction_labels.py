@@ -108,6 +108,7 @@ def annotate_viability_prediction_labels(
         errors="coerce",
     )
     annotated["raw_surrogate_viability_mean"] = raw_mean
+    # Compatibility with issued worksheets. The uncapped posterior SD is viability_std_latent.
     annotated["raw_surrogate_viability_std"] = raw_std
 
     evidence = _exact_viability_evidence(observations)

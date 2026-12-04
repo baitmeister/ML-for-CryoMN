@@ -14,7 +14,7 @@ ROUND_001,1,screening_only,reconstructed,observed_viability,individual_formulati
 ROUND_001,1,screening_only,reconstructed,observed_viability,median_iqr,,36.07,28.1725,47.587500000000006,,,current,historical_current
 ROUND_001,1,screening_only,reconstructed,prospective_performance,mae,,21.38945887553776,,,,,current,historical_current
 ROUND_001,1,screening_only,reconstructed,prospective_performance,bias,,21.18889174686328,,,,,current,historical_current
-ROUND_001,1,screening_only,reconstructed,prospective_performance,interval_95_coverage,,1.0,,,,,current,historical_current
+ROUND_001,1,screening_only,reconstructed,prospective_performance,interval_95_coverage,,,,,,,current,historical_current
 ROUND_001,1,screening_only,reconstructed,feasibility_mechanics,intact_pass_proportion,,0.08333333333333333,0.014864709450773478,0.35388592179859524,1.0,11.0,current,historical_current
 ROUND_001,1,screening_only,reconstructed,feasibility_mechanics,mechanical_measurement_count,,0.0,,,,,current,historical_current
 ROUND_002,2,screening_only,migration_frozen_supplementary,observed_viability,individual_formulation,v2_34d667ff4762,63.88,,,,,current,historical_current
@@ -32,7 +32,7 @@ ROUND_002,2,screening_only,migration_frozen_supplementary,observed_viability,ind
 ROUND_002,2,screening_only,migration_frozen_supplementary,observed_viability,median_iqr,,56.837500000000006,36.713125,63.909375000000004,,,current,historical_current
 ROUND_002,2,screening_only,migration_frozen_supplementary,prospective_performance,mae,,15.374186582161945,,,,,current,historical_current
 ROUND_002,2,screening_only,migration_frozen_supplementary,prospective_performance,bias,,14.862607612421082,,,,,current,historical_current
-ROUND_002,2,screening_only,migration_frozen_supplementary,prospective_performance,interval_95_coverage,,1.0,,,,,current,historical_current
+ROUND_002,2,screening_only,migration_frozen_supplementary,prospective_performance,interval_95_coverage,,,,,,,current,historical_current
 ROUND_002,2,screening_only,migration_frozen_supplementary,feasibility_mechanics,intact_pass_proportion,,0.8333333333333334,0.5519636426153274,0.9530358523851776,10.0,2.0,current,historical_current
 ROUND_002,2,screening_only,migration_frozen_supplementary,feasibility_mechanics,mechanical_measurement_count,,0.0,,,,,current,historical_current
 ROUND_003,3,screening_only,formal_frozen,observed_viability,individual_formulation,v2_0a63a12b60f3,38.0,,,,,current,historical_current
@@ -50,7 +50,7 @@ ROUND_003,3,screening_only,formal_frozen,observed_viability,individual_formulati
 ROUND_003,3,screening_only,formal_frozen,observed_viability,median_iqr,,39.75,37.5,49.375,,,current,historical_current
 ROUND_003,3,screening_only,formal_frozen,prospective_performance,mae,,16.536584398699592,,,,,current,historical_current
 ROUND_003,3,screening_only,formal_frozen,prospective_performance,bias,,14.765135305195331,,,,,current,historical_current
-ROUND_003,3,screening_only,formal_frozen,prospective_performance,interval_95_coverage,,0.9166666666666666,,,,,current,historical_current
+ROUND_003,3,screening_only,formal_frozen,prospective_performance,interval_95_coverage,,,,,,,current,historical_current
 ROUND_003,3,screening_only,formal_frozen,feasibility_mechanics,intact_pass_proportion,,0.5833333333333334,0.3195073356553728,0.8067425380947535,7.0,5.0,current,historical_current
 ROUND_003,3,screening_only,formal_frozen,feasibility_mechanics,mechanical_measurement_count,,0.0,,,,,current,historical_current
 ROUND_004,4,screening_only,formal_frozen,observed_viability,individual_formulation,v2_0e9e2b605ce7,50.515,,,,,current,historical_current
@@ -68,7 +68,7 @@ ROUND_004,4,screening_only,formal_frozen,observed_viability,individual_formulati
 ROUND_004,4,screening_only,formal_frozen,observed_viability,median_iqr,,34.355000000000004,23.800625000000004,50.536875,,,current,historical_current
 ROUND_004,4,screening_only,formal_frozen,prospective_performance,mae,,29.947990928664634,,,,,current,historical_current
 ROUND_004,4,screening_only,formal_frozen,prospective_performance,bias,,27.715012849880043,,,,,current,historical_current
-ROUND_004,4,screening_only,formal_frozen,prospective_performance,interval_95_coverage,,0.5833333333333334,,,,,current,historical_current
+ROUND_004,4,screening_only,formal_frozen,prospective_performance,interval_95_coverage,,,,,,,current,historical_current
 ROUND_004,4,screening_only,formal_frozen,feasibility_mechanics,intact_pass_proportion,,0.75,0.46768966087934005,0.9110599603710386,9.0,3.0,current,historical_current
 ROUND_004,4,screening_only,formal_frozen,feasibility_mechanics,mechanical_measurement_count,,0.0,,,,,current,historical_current
 ROUND_005,5,screening_only,formal_frozen,observed_viability,individual_formulation,v2_011eef292ff1,31.849999999999998,,,,,current,historical_current
@@ -86,7 +86,7 @@ ROUND_005,5,screening_only,formal_frozen,observed_viability,individual_formulati
 ROUND_005,5,screening_only,formal_frozen,observed_viability,median_iqr,,23.833750000000002,11.2575,35.970625,,,current,historical_current
 ROUND_005,5,screening_only,formal_frozen,prospective_performance,mae,,30.473503793586342,,,,,current,historical_current
 ROUND_005,5,screening_only,formal_frozen,prospective_performance,bias,,30.473503793586342,,,,,current,historical_current
-ROUND_005,5,screening_only,formal_frozen,prospective_performance,interval_95_coverage,,0.75,,,,,current,historical_current
+ROUND_005,5,screening_only,formal_frozen,prospective_performance,interval_95_coverage,,,,,,,current,historical_current
 ROUND_005,5,screening_only,formal_frozen,feasibility_mechanics,intact_pass_proportion,,0.75,0.46768966087934005,0.9110599603710386,9.0,3.0,current,historical_current
 ROUND_005,5,screening_only,formal_frozen,feasibility_mechanics,mechanical_measurement_count,,0.0,,,,,current,historical_current
 ROUND_006,6,screening_only,formal_frozen,observed_viability,individual_formulation,v2_0edd7362eda9,8.025,,,,,current,historical_current
@@ -104,7 +104,7 @@ ROUND_006,6,screening_only,formal_frozen,observed_viability,individual_formulati
 ROUND_006,6,screening_only,formal_frozen,observed_viability,median_iqr,,20.255000000000003,9.98125,40.288125,,,current,historical_current
 ROUND_006,6,screening_only,formal_frozen,prospective_performance,mae,,30.674374499006138,,,,,current,historical_current
 ROUND_006,6,screening_only,formal_frozen,prospective_performance,bias,,25.122825914499092,,,,,current,historical_current
-ROUND_006,6,screening_only,formal_frozen,prospective_performance,interval_95_coverage,,0.6666666666666666,,,,,current,historical_current
+ROUND_006,6,screening_only,formal_frozen,prospective_performance,interval_95_coverage,,,,,,,current,historical_current
 ROUND_006,6,screening_only,formal_frozen,feasibility_mechanics,intact_pass_proportion,,0.8333333333333334,0.5519636426153274,0.9530358523851776,10.0,2.0,current,historical_current
 ROUND_006,6,screening_only,formal_frozen,feasibility_mechanics,mechanical_measurement_count,,0.0,,,,,current,historical_current
 ROUND_007,7,screening_only,formal_frozen,observed_viability,individual_formulation,v2_2df18f043f0c,5.9925,,,,,current,historical_current
@@ -122,7 +122,7 @@ ROUND_007,7,screening_only,formal_frozen,observed_viability,individual_formulati
 ROUND_007,7,screening_only,formal_frozen,observed_viability,median_iqr,,21.4775,13.23375,49.090625,,,current,historical_current
 ROUND_007,7,screening_only,formal_frozen,prospective_performance,mae,,22.18776496960027,,,,,current,historical_current
 ROUND_007,7,screening_only,formal_frozen,prospective_performance,bias,,20.43958094525095,,,,,current,historical_current
-ROUND_007,7,screening_only,formal_frozen,prospective_performance,interval_95_coverage,,0.6666666666666666,,,,,current,historical_current
+ROUND_007,7,screening_only,formal_frozen,prospective_performance,interval_95_coverage,,,,,,,current,historical_current
 ROUND_007,7,screening_only,formal_frozen,feasibility_mechanics,intact_pass_proportion,,1.0,0.7574992425007574,1.0,12.0,0.0,current,historical_current
 ROUND_007,7,screening_only,formal_frozen,feasibility_mechanics,mechanical_measurement_count,,0.0,,,,,current,historical_current
 ROUND_008,8,screening_only,formal_frozen,observed_viability,individual_formulation,v2_00d4dc35ee8a,4.4799999999999995,,,,,current,historical_current
@@ -140,7 +140,7 @@ ROUND_008,8,screening_only,formal_frozen,observed_viability,individual_formulati
 ROUND_008,8,screening_only,formal_frozen,observed_viability,median_iqr,,20.93375,12.04125,27.67125,,,current,historical_current
 ROUND_008,8,screening_only,formal_frozen,prospective_performance,mae,,34.91601052214724,,,,,current,historical_current
 ROUND_008,8,screening_only,formal_frozen,prospective_performance,bias,,32.825136890212086,,,,,current,historical_current
-ROUND_008,8,screening_only,formal_frozen,prospective_performance,interval_95_coverage,,0.4166666666666667,,,,,current,historical_current
+ROUND_008,8,screening_only,formal_frozen,prospective_performance,interval_95_coverage,,,,,,,current,historical_current
 ROUND_008,8,screening_only,formal_frozen,feasibility_mechanics,intact_pass_proportion,,1.0,0.7574992425007574,1.0,12.0,0.0,current,historical_current
 ROUND_008,8,screening_only,formal_frozen,feasibility_mechanics,mechanical_measurement_count,,0.0,,,,,current,historical_current
 ROUND_009,9,mechanics_bootstrap,formal_frozen,observed_viability,individual_formulation,v2_058f0d84ea0e,37.480000000000004,,,,,current,historical_current
@@ -158,7 +158,7 @@ ROUND_009,9,mechanics_bootstrap,formal_frozen,observed_viability,individual_form
 ROUND_009,9,mechanics_bootstrap,formal_frozen,observed_viability,median_iqr,,36.86125,26.25875,47.6925,,,current,historical_current
 ROUND_009,9,mechanics_bootstrap,formal_frozen,prospective_performance,mae,,22.30834567647157,,,,,current,historical_current
 ROUND_009,9,mechanics_bootstrap,formal_frozen,prospective_performance,bias,,18.720564181244274,,,,,current,historical_current
-ROUND_009,9,mechanics_bootstrap,formal_frozen,prospective_performance,interval_95_coverage,,0.5833333333333334,,,,,current,historical_current
+ROUND_009,9,mechanics_bootstrap,formal_frozen,prospective_performance,interval_95_coverage,,,,,,,current,historical_current
 ROUND_009,9,mechanics_bootstrap,formal_frozen,feasibility_mechanics,intact_pass_proportion,,0.9166666666666666,0.6461140782014047,0.9851352905492264,11.0,1.0,current,historical_current
 ROUND_009,9,mechanics_bootstrap,formal_frozen,feasibility_mechanics,mechanical_measurement_count,,6.0,,,,,current,historical_current
 ROUND_010,10,mechanics_bootstrap,formal_frozen,observed_viability,individual_formulation,reference_b5a5b7b1176f,35.555,,,,,current,historical_current
@@ -176,7 +176,7 @@ ROUND_010,10,mechanics_bootstrap,formal_frozen,observed_viability,individual_for
 ROUND_010,10,mechanics_bootstrap,formal_frozen,observed_viability,median_iqr,,23.74125,15.995625,31.56875,,,current,historical_current
 ROUND_010,10,mechanics_bootstrap,formal_frozen,prospective_performance,mae,,31.44953266233153,,,,,current,historical_current
 ROUND_010,10,mechanics_bootstrap,formal_frozen,prospective_performance,bias,,31.44953266233153,,,,,current,historical_current
-ROUND_010,10,mechanics_bootstrap,formal_frozen,prospective_performance,interval_95_coverage,,0.5454545454545454,,,,,current,historical_current
+ROUND_010,10,mechanics_bootstrap,formal_frozen,prospective_performance,interval_95_coverage,,,,,,,current,historical_current
 ROUND_010,10,mechanics_bootstrap,formal_frozen,feasibility_mechanics,intact_pass_proportion,,1.0,0.7574992425007574,1.0,12.0,0.0,current,historical_current
 ROUND_010,10,mechanics_bootstrap,formal_frozen,feasibility_mechanics,mechanical_measurement_count,,6.0,,,,,current,historical_current
 ROUND_011,11,mechanics_hybrid,formal_frozen,observed_viability,individual_formulation,reference_b5a5b7b1176f,43.3725,,,,,control,group11-control-informed-user-v1
@@ -194,7 +194,7 @@ ROUND_011,11,mechanics_hybrid,formal_frozen,observed_viability,individual_formul
 ROUND_011,11,mechanics_hybrid,formal_frozen,observed_viability,median_iqr,,43.447500000000005,18.416874999999997,49.5375,,,control,group11-control-informed-user-v1
 ROUND_011,11,mechanics_hybrid,formal_frozen,prospective_performance,mae,,15.753206965423358,,,,,control,group11-control-informed-user-v1
 ROUND_011,11,mechanics_hybrid,formal_frozen,prospective_performance,bias,,7.745927603308365,,,,,control,group11-control-informed-user-v1
-ROUND_011,11,mechanics_hybrid,formal_frozen,prospective_performance,interval_95_coverage,,0.9090909090909091,,,,,control,group11-control-informed-user-v1
+ROUND_011,11,mechanics_hybrid,formal_frozen,prospective_performance,interval_95_coverage,,1.0,,,,,control,group11-control-informed-user-v1
 ROUND_011,11,mechanics_hybrid,formal_frozen,feasibility_mechanics,intact_pass_proportion,,1.0,0.7574992425007574,1.0,12.0,0.0,control,group11-control-informed-user-v1
 ROUND_011,11,mechanics_hybrid,formal_frozen,feasibility_mechanics,mechanical_measurement_count,,9.0,,,,,control,group11-control-informed-user-v1
 ROUND_012,12,mechanics_hybrid,formal_frozen,observed_viability,individual_formulation,reference_b5a5b7b1176f,58.605000000000004,,,,,control,group11-control-informed-user-v1
@@ -212,7 +212,7 @@ ROUND_012,12,mechanics_hybrid,formal_frozen,observed_viability,individual_formul
 ROUND_012,12,mechanics_hybrid,formal_frozen,observed_viability,median_iqr,,44.24625,39.620625000000004,59.32875,,,control,group11-control-informed-user-v1
 ROUND_012,12,mechanics_hybrid,formal_frozen,prospective_performance,mae,,12.532324502487535,,,,,control,group11-control-informed-user-v1
 ROUND_012,12,mechanics_hybrid,formal_frozen,prospective_performance,bias,,-2.0095988255902957,,,,,control,group11-control-informed-user-v1
-ROUND_012,12,mechanics_hybrid,formal_frozen,prospective_performance,interval_95_coverage,,0.7272727272727273,,,,,control,group11-control-informed-user-v1
+ROUND_012,12,mechanics_hybrid,formal_frozen,prospective_performance,interval_95_coverage,,0.9090909090909091,,,,,control,group11-control-informed-user-v1
 ROUND_012,12,mechanics_hybrid,formal_frozen,feasibility_mechanics,intact_pass_proportion,,0.9166666666666666,0.6461140782014047,0.9851352905492264,11.0,1.0,control,group11-control-informed-user-v1
 ROUND_012,12,mechanics_hybrid,formal_frozen,feasibility_mechanics,mechanical_measurement_count,,8.0,,,,,control,group11-control-informed-user-v1
 ROUND_013,13,mechanics_enabled,formal_frozen,observed_viability,individual_formulation,reference_b5a5b7b1176f,46.575,,,,,control,group11-control-informed-user-v1
@@ -230,7 +230,7 @@ ROUND_013,13,mechanics_enabled,formal_frozen,observed_viability,individual_formu
 ROUND_013,13,mechanics_enabled,formal_frozen,observed_viability,median_iqr,,48.97625,43.979375,59.288125,,,control,group11-control-informed-user-v1
 ROUND_013,13,mechanics_enabled,formal_frozen,prospective_performance,mae,,11.808392226634544,,,,,control,group11-control-informed-user-v1
 ROUND_013,13,mechanics_enabled,formal_frozen,prospective_performance,bias,,-3.5378126817581546,,,,,control,group11-control-informed-user-v1
-ROUND_013,13,mechanics_enabled,formal_frozen,prospective_performance,interval_95_coverage,,0.7272727272727273,,,,,control,group11-control-informed-user-v1
+ROUND_013,13,mechanics_enabled,formal_frozen,prospective_performance,interval_95_coverage,,1.0,,,,,control,group11-control-informed-user-v1
 ROUND_013,13,mechanics_enabled,formal_frozen,feasibility_mechanics,intact_pass_proportion,,0.75,0.46768966087934005,0.9110599603710386,9.0,3.0,control,group11-control-informed-user-v1
 ROUND_013,13,mechanics_enabled,formal_frozen,feasibility_mechanics,mechanical_measurement_count,,7.0,,,,,control,group11-control-informed-user-v1
 ROUND_014,14,mechanics_enabled,formal_frozen,observed_viability,individual_formulation,reference_b5a5b7b1176f,44.24,,,,,control,group11-control-informed-user-v1
@@ -248,7 +248,7 @@ ROUND_014,14,mechanics_enabled,formal_frozen,observed_viability,individual_formu
 ROUND_014,14,mechanics_enabled,formal_frozen,observed_viability,median_iqr,,41.120000000000005,21.398125,52.063125,,,control,group11-control-informed-user-v1
 ROUND_014,14,mechanics_enabled,formal_frozen,prospective_performance,mae,,21.182580089422263,,,,,control,group11-control-informed-user-v1
 ROUND_014,14,mechanics_enabled,formal_frozen,prospective_performance,bias,,10.131492131470196,,,,,control,group11-control-informed-user-v1
-ROUND_014,14,mechanics_enabled,formal_frozen,prospective_performance,interval_95_coverage,,0.7272727272727273,,,,,control,group11-control-informed-user-v1
+ROUND_014,14,mechanics_enabled,formal_frozen,prospective_performance,interval_95_coverage,,0.8181818181818182,,,,,control,group11-control-informed-user-v1
 ROUND_014,14,mechanics_enabled,formal_frozen,feasibility_mechanics,intact_pass_proportion,,0.75,0.46768966087934005,0.9110599603710386,9.0,3.0,control,group11-control-informed-user-v1
 ROUND_014,14,mechanics_enabled,formal_frozen,feasibility_mechanics,mechanical_measurement_count,,10.0,,,,,control,group11-control-informed-user-v1
 ROUND_015,15,mechanics_enabled,formal_frozen,observed_viability,individual_formulation,reference_b5a5b7b1176f,43.4775,,,,,control,group11-control-informed-user-v1
@@ -338,7 +338,7 @@ ROUND_019,19,mechanics_enabled,formal_frozen,observed_viability,individual_formu
 ROUND_019,19,mechanics_enabled,formal_frozen,observed_viability,median_iqr,,44.71875,34.988749999999996,55.040625,,,control,group11-control-informed-user-v1
 ROUND_019,19,mechanics_enabled,formal_frozen,prospective_performance,mae,,12.554520878391621,,,,,control,group11-control-informed-user-v1
 ROUND_019,19,mechanics_enabled,formal_frozen,prospective_performance,bias,,-4.2184986794572845,,,,,control,group11-control-informed-user-v1
-ROUND_019,19,mechanics_enabled,formal_frozen,prospective_performance,interval_95_coverage,,0.9090909090909091,,,,,control,group11-control-informed-user-v1
+ROUND_019,19,mechanics_enabled,formal_frozen,prospective_performance,interval_95_coverage,,1.0,,,,,control,group11-control-informed-user-v1
 ROUND_019,19,mechanics_enabled,formal_frozen,feasibility_mechanics,intact_pass_proportion,,1.0,0.7574992425007574,1.0,12.0,0.0,control,group11-control-informed-user-v1
 ROUND_019,19,mechanics_enabled,formal_frozen,feasibility_mechanics,mechanical_measurement_count,,10.0,,,,,control,group11-control-informed-user-v1
 ROUND_020,20,mechanics_enabled,formal_frozen,observed_viability,individual_formulation,reference_b5a5b7b1176f,31.2225,,,,,control,group11-control-informed-user-v1
@@ -356,6 +356,6 @@ ROUND_020,20,mechanics_enabled,formal_frozen,observed_viability,individual_formu
 ROUND_020,20,mechanics_enabled,formal_frozen,observed_viability,median_iqr,,34.2475,30.74125,41.461875,,,control,group11-control-informed-user-v1
 ROUND_020,20,mechanics_enabled,formal_frozen,prospective_performance,mae,,14.863185069931989,,,,,control,group11-control-informed-user-v1
 ROUND_020,20,mechanics_enabled,formal_frozen,prospective_performance,bias,,14.402607533014942,,,,,control,group11-control-informed-user-v1
-ROUND_020,20,mechanics_enabled,formal_frozen,prospective_performance,interval_95_coverage,,0.7272727272727273,,,,,control,group11-control-informed-user-v1
+ROUND_020,20,mechanics_enabled,formal_frozen,prospective_performance,interval_95_coverage,,1.0,,,,,control,group11-control-informed-user-v1
 ROUND_020,20,mechanics_enabled,formal_frozen,feasibility_mechanics,intact_pass_proportion,,0.9166666666666666,0.6461140782014047,0.9851352905492264,11.0,1.0,control,group11-control-informed-user-v1
 ROUND_020,20,mechanics_enabled,formal_frozen,feasibility_mechanics,mechanical_measurement_count,,10.0,,,,,control,group11-control-informed-user-v1

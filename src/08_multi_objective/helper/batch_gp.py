@@ -102,7 +102,9 @@ class BatchGP:
             cross+=self.batch_sd**2*(b[:,None]==self.batches[None,:])
             prior+=self.batch_sd**2*(b[:,None]==b[None,:])
         if future:
-            residual=self.noise_sd**2 if self.noise_sd else float(np.median(self.known_variance))
+            residual=self.future_noise_variance
+            if residual is None:
+                residual=self.noise_sd**2 if self.noise_sd else float(np.median(self.known_variance))
             prior+=np.eye(len(x))*residual
         mean=self.mean+cross@self.alpha
         cov=prior-cross@cho_solve(self.factor,cross.T)
@@ -143,6 +145,13 @@ class BatchGP:
     def predict(self,x,return_std=False):
         mean,cov=self.posterior(x)
         return (mean,np.sqrt(np.maximum(np.diag(cov),0))) if return_std else mean
+
+    def predict_observation(self, x, *, batch, controls=None, return_std=False):
+        """Predict the observed formulation mean in the specified biological batch."""
+        if batch is None or np.any(np.asarray(batch, str) == ""):
+            raise ValueError("An explicit batch is required for an observation forecast")
+        mean, cov = self.posterior(x, batch=batch, controls=controls, future=True)
+        return (mean, np.sqrt(np.maximum(np.diag(cov), 0))) if return_std else mean
 
 
 def torch_bundle(models):

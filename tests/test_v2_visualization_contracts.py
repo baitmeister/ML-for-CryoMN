@@ -72,6 +72,14 @@ class V2VisualizationContractTests(unittest.TestCase):
                        side_effect=lambda batch_id, *_args, **_kwargs: self.table.loc[self.table.round_id.eq(batch_id)]), \
                  patch('helper.prospective_evaluation._completed_round_ids', return_value=rounds):
                 generated = generate_campaign_prospective_artifacts(self.observations, root)
+            trust_source = next(path for path in generated if path.name == 'surrogate_trust_source.csv')
+            trust = pd.read_csv(trust_source)
+            pooled = trust.loc[trust.panel.eq('coverage')]
+            self.assertEqual(set(pooled.production_strategy), {'control'})
+            self.assertTrue(pooled.interval_type.notna().all())
+            self.assertTrue(trust.loc[trust.round_id.eq('ROUND_008'), 'interval_type'].isna().all())
+            intact = trust.loc[trust.panel.eq('intact_probability')]
+            self.assertTrue(intact[['interval_type', 'production_strategy']].isna().all().all())
             publication_source = next(path for path in generated if path.name == 'publication_summary_source.csv')
             source = pd.read_csv(publication_source)
             parity = source.loc[source.panel.eq('viability_prediction')]
@@ -84,11 +92,9 @@ class V2VisualizationContractTests(unittest.TestCase):
             np.testing.assert_allclose(parity.prediction, expected.prediction_mean)
             np.testing.assert_allclose(parity.observed, expected.observed_mean)
 
-    def test_full_mechanics_diagnostics_score_frozen_matches_and_cutoff(self):
+    def test_full_mechanics_diagnostics_score_verified_intervals_and_cutoff(self):
         with tempfile.TemporaryDirectory() as name:
             root = Path(name)
-            frozen = root / 'rounds/ROUND_013/gp_comparison'
-            frozen.mkdir(parents=True)
             data = pd.DataFrame([
                 ('ROUND_012', 'f1', 'bootstrap', 'True', 25, 50, 42, 58),
                 ('ROUND_013', 'f1', 'mechanics_enabled', 'True', 38, 48, 40, 56),
@@ -98,15 +104,13 @@ class V2VisualizationContractTests(unittest.TestCase):
             ], columns=['round_id', 'formulation_id', 'active_phase', 'formal_metric_eligible',
                         'observed_mean', 'prediction_mean', 'interval_95_lower', 'interval_95_upper'])
             data['endpoint'] = 'viability_percent'
-            evidence = 'pre_outcome_challenger_after_slate_selection'
-            pd.DataFrame([
-                ('f1', 'control', 'before_batch', 48, 35, 61),
-                ('f1', 'control', 'reference_conditioned', 48, 0, 90),
-                ('f1', 'batch', 'before_batch', 48, 0, 90),
-                ('f2', 'control', 'before_batch', 49, 37, 61),
-            ], columns=['formulation_id', 'strategy', 'stage', 'predicted', 'future_lower', 'future_upper']).assign(
-                batch_id='ROUND_013', evidence=evidence, is_control=False,
-            ).to_csv(frozen / 'predictions.csv', index=False)
+            data['mechanical_definition_id'] = ''
+            data['viability_interval_source'] = 'unavailable_missing_archive'
+            data.loc[1, 'viability_interval_source'] = 'frozen_pre_batch_control'
+            data['proposal_interval_95_lower'] = data['interval_95_lower']
+            data['proposal_interval_95_upper'] = data['interval_95_upper']
+            data[['interval_95_lower', 'interval_95_upper']] = np.nan
+            data.loc[1, ['interval_95_lower', 'interval_95_upper']] = [35., 61.]
             write_full_mechanics_diagnostics(data, root, root, {'ROUND_013': {'viability_strategy': 'control'}}, .95)
 
             scores = pd.read_csv(root / 'interval_scores.csv').set_index(['round_id', 'interval_type'])

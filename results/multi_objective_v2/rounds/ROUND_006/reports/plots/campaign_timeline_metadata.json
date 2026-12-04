@@ -1,9 +1,9 @@
 {
   "style_version": "selected_v1",
-  "context": "ROUND_006 only; archived frozen evidence",
+  "context": "ROUND_006 only; frozen prospective evidence",
   "format": "transparent PNG",
   "dpi": 300,
-  "source_sha256": "9cc3a9734f360c41149809ee5e0faf25d9a823c7d276bda516eca19797cb91f7",
+  "source_sha256": "4b679720e2233ef77a8a35d60f87aecc05ae5e54633859791dcd1f0765f6c09f",
   "sources": [],
   "synthetic_data": false
 }

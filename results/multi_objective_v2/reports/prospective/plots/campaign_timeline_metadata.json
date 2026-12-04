@@ -1,9 +1,9 @@
 {
   "style_version": "selected_v1",
-  "context": "Cumulative campaign; frozen prospective evidence | Recorded GP decisions: ROUND_011: group11-control-informed-user-v1, ROUND_012: group11-control-informed-user-v1, ROUND_013: group11-control-informed-user-v1, ROUND_014: group11-control-informed-user-v1, ROUND_015: group11-control-informed-user-v1, ROUND_016: group11-control-informed-user-v1, ROUND_017: group11-control-informed-user-v1, ROUND_018: group11-control-informed-user-v1, ROUND_019: group11-control-informed-user-v1, ROUND_020: group11-control-informed-user-v1",
+  "context": "Cumulative campaign; frozen prospective evidence | Recorded GP decisions R11\u201320 group11-control-informed-user-v1",
   "format": "transparent PNG",
   "dpi": 300,
-  "source_sha256": "6ff268d0b961e0823116a66971bb27da739ea00a50ed0378f471c0a3a3f16d44",
+  "source_sha256": "87503442958f0c5247e99bf6fd190006069f5961c7a86691caec25fcf6efda4d",
   "sources": [],
   "synthetic_data": false
 }

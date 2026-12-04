@@ -144,6 +144,16 @@ def snapshot_current(surrogate,x,y,batches):
     m.refresh();return m
 
 
+def current_viability_snapshot(models, features):
+    frame = models.training_frame.dropna(subset=["viability_percent"])
+    model = snapshot_current(models.viability, frame[features].to_numpy(float),
+                             frame.viability_percent.to_numpy(float), frame.batch_id.to_numpy())
+    campaign = frame.batch_id.str.startswith("ROUND_").to_numpy()
+    variance = model.known_variance[campaign] if campaign.any() else model.known_variance
+    model.future_noise_variance = float(np.median(variance))
+    return model
+
+
 def check_control_history(model,decision,target_round):
     count=len(np.unique(model.batches[model.controls]))
     if count>=2:return

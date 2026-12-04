@@ -1,9 +1,9 @@
 {
   "style_version": "selected_v1",
-  "context": "ROUND_020 only; frozen prospective evidence | Recorded GP decisions: ROUND_020: group11-control-informed-user-v1",
+  "context": "ROUND_020 only; frozen prospective evidence | Recorded GP decisions R20 group11-control-informed-user-v1",
   "format": "transparent PNG",
   "dpi": 300,
-  "source_sha256": "f0b05f76d5cafbdd18c662bd9da9370082b92bf23d346822a59a779bd92c711e",
+  "source_sha256": "c85a9e99fef0c082b8070f17d016e7f8e87f10b65e3f979da68b8257b5628a66",
   "sources": [],
   "synthetic_data": false
 }

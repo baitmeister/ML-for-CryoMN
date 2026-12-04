@@ -28,6 +28,7 @@ from .paths import RESULTS_V2_DIR
 
 
 from .evaluation_metrics import (
+    PROSPECTIVE_TABLE_COLUMNS,
     _active_phase,
     _aggregate_completed_candidates,
     _boolean_numeric,
@@ -54,9 +55,10 @@ from .evaluation_metrics import (
     summarize_prospective_metrics,
 )
 
-from .plot_reporting import read_strategy_decisions, write_prospective
+from .plot_reporting import read_strategy_decisions, round_span, write_prospective
 from .forecast_diagnostics import VIABILITY, round_interval_scores, write_full_mechanics_diagnostics
 from .terminal_force import MODEL_FIELD
+from .viability_intervals import upgrade_legacy_table
 
 
 PAGE_BG = "#f7f2e8"
@@ -68,71 +70,6 @@ BLUE = "#4c78a8"
 TEAL = "#4f8f6b"
 GOLD = "#d7a44c"
 CORAL = "#d96c5f"
-
-PROSPECTIVE_TABLE_COLUMNS = [
-    "evaluation_policy_version",
-    "round_id",
-    "round_number",
-    "provenance_class",
-    "formal_cohort",
-    "active_phase",
-    "candidate_id",
-    "formulation_id",
-    "recommendation_type",
-    "selection_rank",
-    "endpoint",
-    "endpoint_role",
-    "metric_type",
-    "prediction_mean",
-    "prediction_std",
-    "observed_mean",
-    "observed_unit",
-    "replicate_count",
-    "completed_row_count",
-    "evaluation_eligible",
-    "exclusion_reason",
-    "formal_metric_eligible",
-    "formal_exclusion_reason",
-    "signed_error",
-    "absolute_error",
-    "squared_error",
-    "standardized_residual",
-    "interval_95_lower",
-    "interval_95_upper",
-    "interval_95_covered",
-    "brier_score",
-    "classification_correct",
-]
-
-METRIC_COLUMNS = [
-    "scope",
-    "round_id",
-    "provenance_class",
-    "formal_cohort",
-    "endpoint",
-    "endpoint_role",
-    "n_proposed",
-    "n_evaluated",
-    "completion_rate",
-    "mae",
-    "rmse",
-    "bias",
-    "r2",
-    "interval_95_coverage",
-    "interval_95_mean_width",
-    "interval_95_median_width",
-    "brier_score",
-    "accuracy",
-]
-
-
-
-
-
-
-
-
-
 
 def _round_sort_key(batch_id: object) -> tuple[int, str]:
     number = _round_number(str(batch_id))
@@ -204,6 +141,8 @@ def _summary_text(
     metrics: pd.DataFrame,
     evaluation_config: Mapping[str, Any],
     campaign: bool,
+    interval_scores: pd.DataFrame,
+    strategy_decisions: Mapping,
 ) -> str:
     formal_start = int(evaluation_config.get("formal_start_round", 3))
     lines = [
@@ -212,7 +151,9 @@ def _summary_text(
         "",
         f"Policy version: {evaluation_config.get('policy_version', 'prospective_evaluation_v2')}",
         f"Formal prospective cohort starts: ROUND_{formal_start:03d}",
-        "Prediction source: archived proposal-time means and uncertainties",
+        "Point forecasts come from the original proposals. Primary viability intervals describe the next biological batch.",
+        "Reporting correction (4 December 2026): earlier evaluations used the proposal scoring SD for observed viability coverage.",
+        "A missing verified pre-batch interval is excluded from coverage. Its point forecast remains eligible.",
         "Technical replicate handling: continuous endpoints use the mean; "
         "the intact-patch gate uses all-pass within formulation and round",
         "",
@@ -243,11 +184,26 @@ def _summary_text(
                 f"(n={int(row['n_evaluated'])})"
             )
             lines.append(
-                "Primary pooled formal 95% interval: "
-                f"coverage={_format_metric(row['interval_95_coverage'])}; "
-                f"mean width={_format_metric(row['interval_95_mean_width'])} "
-                "percentage points"
+                f"Verified next-batch 95% viability coverage {int(row['n_interval_covered'])}/{int(row['n_interval_scored'])}"
+                f" of {int(row['n_evaluated'])} formal point forecasts with outcomes. "
+                f"{int(row['n_evaluated'] - row['n_interval_scored'])} have no verified interval."
             )
+            pooled = interval_scores.loc[interval_scores.scope.eq("pooled") & interval_scores.endpoint.eq(VIABILITY)]
+            for case in pooled.itertuples(index=False):
+                if case.round_id == "FULL_MECHANICS" or not case.n_scored:
+                    continue
+                cohort = "All formal rounds" if case.round_id == "FORMAL_COHORT" else "Recorded " + case.round_id.removeprefix("STRATEGY_") + " strategy"
+                if case.interval_type == "future_batch":
+                    matches = table["formal_metric_eligible"] & table.endpoint.eq(VIABILITY) & table.interval_95_lower.notna()
+                    if case.round_id != "FORMAL_COHORT":
+                        strategy = case.round_id.removeprefix("STRATEGY_")
+                        matches &= table.round_id.isin([r for r, d in strategy_decisions.items() if d.get("viability_strategy") == strategy])
+                    scored_rounds = sorted(table.loc[matches, "round_number"].unique())
+                    if scored_rounds:
+                        cohort += " (" + round_span(scored_rounds) + ")"
+                interval = "next-batch interval" if case.interval_type == "future_batch" else "historical scoring band (previous coverage basis)"
+                lines.append(f"{cohort}, {interval}: {case.n_covered}/{case.n_scored} ({case.coverage:.1%}). "
+                             f"Mean width {case.mean_width:.2f} pp. Mean interval score {case.mean_interval_score:.2f} pp.")
     else:
         round_id = str(table.iloc[0]["round_id"]) if not table.empty else "unknown"
         provenance = str(table.iloc[0]["provenance_class"]) if not table.empty else "unknown"
@@ -288,11 +244,13 @@ def _summary_text(
                 f"{int(row['n_evaluated'])}/{int(row['n_proposed'])}, "
                 f"{metric_name}={_format_metric(metric_value)}"
             )
-            lines.append(
-                "  95% interval: "
-                f"coverage={_format_metric(row['interval_95_coverage'])}; "
-                f"mean width={_format_metric(row['interval_95_mean_width'])}"
-            )
+            if endpoint == VIABILITY and not row["n_interval_scored"]:
+                lines.append("  Next-batch 95% interval unavailable. No eligible outcome has a verified pre-batch production interval.")
+            else:
+                label = "Next-batch viability 95% interval" if endpoint == VIABILITY else "95% interval"
+                lines.append(f"  {label} covered {int(row['n_interval_covered'])}/{int(row['n_interval_scored'])} scored. "
+                             f"Coverage {_format_metric(row['interval_95_coverage'])}. "
+                             f"Mean width {_format_metric(row['interval_95_mean_width'])}.")
     lines.extend(
         [
             "",
@@ -331,6 +289,7 @@ def generate_round_prospective_artifacts(
         results_root=results_root,
         evaluation_config=evaluation_config,
     )
+    table = upgrade_legacy_table(table, results_root)
     metrics = summarize_prospective_metrics(table)
     strategy_decisions = read_strategy_decisions(results_root)
     confidence = float(evaluation_config.get("prediction_interval", {}).get("confidence", 0.95))
@@ -349,7 +308,7 @@ def generate_round_prospective_artifacts(
             index=False,
         )
         (staging / "prospective_evaluation_summary.txt").write_text(
-            _summary_text(table, metrics, evaluation_config, campaign=False)
+            _summary_text(table, metrics, evaluation_config, campaign=False, interval_scores=interval_scores, strategy_decisions=strategy_decisions)
             + "\n" + round_interval_summary(interval_scores),
             encoding="utf-8",
         )
@@ -399,6 +358,7 @@ def generate_campaign_prospective_artifacts(
         if tables
         else pd.DataFrame(columns=PROSPECTIVE_TABLE_COLUMNS)
     )
+    table = upgrade_legacy_table(table, results_root)
     metrics = summarize_prospective_metrics(table)
     with tempfile.TemporaryDirectory(
         prefix=".campaign_prospective_",
@@ -409,13 +369,12 @@ def generate_campaign_prospective_artifacts(
         (staging / "plots").mkdir(parents=True)
         table.to_csv(staging / "tables" / "prospective_evaluation_table.csv", index=False)
         metrics.to_csv(staging / "tables" / "prospective_metrics.csv", index=False)
-        (staging / "prospective_evaluation_summary.txt").write_text(
-            _summary_text(table, metrics, evaluation_config, campaign=True),
-            encoding="utf-8",
-        )
-        write_full_mechanics_diagnostics(
+        interval_scores = write_full_mechanics_diagnostics(
             table, staging / "tables", results_root, strategy_decisions,
             confidence=float(evaluation_config.get("prediction_interval", {}).get("confidence", 0.95)),
+        )
+        (staging / "prospective_evaluation_summary.txt").write_text(
+            _summary_text(table, metrics, evaluation_config, campaign=True, interval_scores=interval_scores, strategy_decisions=strategy_decisions), encoding="utf-8",
         )
         write_prospective(observations,table,metrics,pd.DataFrame(),staging/'plots','Cumulative campaign; frozen prospective evidence',
                           include_publication_summary=refresh_publication,strategy_decisions=strategy_decisions)

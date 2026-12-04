@@ -3,7 +3,9 @@ CryoMN v2 Prospective Evaluation
 
 Policy version: prospective_evaluation_v2
 Formal prospective cohort starts: ROUND_003
-Prediction source: archived proposal-time means and uncertainties
+Point forecasts come from the original proposals. Primary viability intervals describe the next biological batch.
+Reporting correction (4 December 2026): earlier evaluations used the proposal scoring SD for observed viability coverage.
+A missing verified pre-batch interval is excluded from coverage. Its point forecast remains eligible.
 Technical replicate handling: continuous endpoints use the mean; the intact-patch gate uses all-pass within formulation and round
 
 Round: ROUND_004
@@ -11,10 +13,10 @@ Provenance classification: formal_frozen
 Formal cohort: yes
 
 - critical_axial_load_N_per_needle: formulations observed=0/12, MAE=n/a
-  95% interval: coverage=n/a; mean width=n/a
+  95% interval covered 0/0 scored. Coverage n/a. Mean width n/a.
 - Intact-patch formation gate: formulations observed=12/12; passed=9; failed=3; Brier=0.107; accuracy=0.833
 - viability_percent: formulations observed=12/12, MAE=29.948
-  95% interval: coverage=0.583; mean width=76.626
+  Next-batch 95% interval unavailable. No eligible outcome has a verified pre-batch production interval.
 
 Interpretation:
 - Reconstructed and migration-frozen rounds are reported separately from the formal pooled metric.

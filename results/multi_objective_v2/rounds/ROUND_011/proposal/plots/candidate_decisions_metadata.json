@@ -1,9 +1,9 @@
 {
   "style_version": "selected_v1",
-  "context": "Frozen proposal; stored assignments; Proposed GP \u2014 campaign-only + batch effect, informed by viability controls",
+  "context": "Stored proposal; stored assignments; Control-informed batch-effect viability GP | phase=mechanics_hybrid | search=hybrid_finite_pool_fallback",
   "format": "transparent PNG",
   "dpi": 300,
-  "source_sha256": "e6653fa03c555da0c1779be1d38d5b3a772bbaffabb952db99eab8bb3a238522",
+  "source_sha256": "fabf74f30dfe2717a907238fab69d7e1a118e6663f195af4d1e04ecbe9606df2",
   "sources": [],
   "synthetic_data": false
 }

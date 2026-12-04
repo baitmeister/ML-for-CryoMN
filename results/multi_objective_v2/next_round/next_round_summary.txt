@@ -135,3 +135,20 @@ Retest triggers: batch-mean range >=15 percentage points; latest sample SD >=8 w
 Rescues: 25/50/75% concentration variants of intact-failing recipes with same-batch mean viability >=50%; previously tested variants are excluded; feasibility, similarity and diversity limits apply.
 Unfilled mechanics follow-up and shared retest/rescue slots return to constrained acquisition ranking.
 Mechanical endpoint: terminal_force_08mm_after_1N_v1; nominal N per loaded needle in compatibility force columns.
+
+Correction to the original viability uncertainty reporting
+The original worksheet SD was used for acquisition. An earlier report used it for lab outcome coverage.
+The 95% intervals below describe a formulation mean in the next biological batch (viability %).
+Forecast table: ../rounds/ROUND_021/reports/tables/lab_viability_forecasts.csv
+#1 reference_control  reference control
+#2 followup_v2_a9b18c305205  51.01% (95% 21.17 to 80.85%)
+#3 retest_v2_521ed1ce10d9  47.24% (95% 19.05 to 75.44%)
+#4 cand_000583  30.35% (95% -7.41 to 68.11%)
+#5 cand_000363  39.37% (95% 6.78 to 71.96%)
+#6 cand_000111  36.18% (95% -1.94 to 74.30%)
+#7 cand_000140  73.16% (95% 41.79 to 104.52%)
+#8 cand_000280  74.03% (95% 42.18 to 105.88%)
+#9 cand_000721  45.14% (95% 10.46 to 79.83%)
+#10 cand_000286  41.83% (95% 8.75 to 74.92%)
+#11 cand_000246  45.19% (95% 4.48 to 85.89%)
+#12 cand_000329  59.46% (95% 26.04 to 92.88%)

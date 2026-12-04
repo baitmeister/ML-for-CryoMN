@@ -118,20 +118,50 @@ def read_strategy_decisions(results_root):
     }
 
 
+def round_span(numbers):
+    numbers = sorted(set(int(n) for n in numbers))
+    if len(numbers) > 1 and numbers[-1] - numbers[0] + 1 == len(numbers):
+        return f"R{numbers[0]}–{numbers[-1]}"
+    return ", ".join(f"R{n}" for n in numbers)
+
+
+def _trust_plot_source(table, decisions):
+    """Label forecast rows and pooled coverage using the cases that supply each interval."""
+    trust = trust_table(table)
+    evidence = table.reindex(columns=["round_id", "viability_interval_source"]).drop_duplicates()
+    source = evidence.viability_interval_source.astype("string")
+    archived = source.str.startswith("frozen_pre_batch_", na=False)
+    strategies = {r: d["viability_strategy"] for r, d in decisions.items() if d.get("viability_strategy")}
+    strategies.update(zip(evidence.round_id[archived], source[archived].str.removeprefix("frozen_pre_batch_")))
+
+    point = trust.panel.eq("viability_prediction")
+    scored = point & trust.uncertainty_std.notna()
+    coverage = trust.panel.eq("coverage") & trust.empirical_coverage.notna()
+    trust["production_strategy"] = trust.round_id.map(strategies).astype("string").where(point)
+    contributors = trust.loc[scored, "production_strategy"].fillna("unrecorded").unique()
+    if len(contributors):
+        trust.loc[coverage, "production_strategy"] = ", ".join(sorted(contributors))
+    trust["interval_type"] = pd.Series(pd.NA, index=trust.index, dtype="string")
+    trust.loc[scored | coverage, "interval_type"] = "next-batch viability observation"
+    return trust
+
+
 def write_prospective(observations,table,metrics,candidates,directory,context,
-                      include_publication_summary=False,formulations=None,strategy_decisions=None):
+                      include_publication_summary=False,formulations=None,strategy_decisions=None,results_root=None):
+    from .viability_intervals import SOURCE, upgrade_legacy_table
+    if SOURCE not in table and not table.empty:
+        table = upgrade_legacy_table(table, results_root)
+        metrics = summarize_prospective_metrics(table)
     timeline=timeline_table(observations,table,metrics,candidates)
     decisions=strategy_decisions or {}
     timeline['production_strategy']=timeline.round_id.map(lambda r: decisions.get(r, {}).get('viability_strategy', 'current'))
     timeline['strategy_decision_id']=timeline.round_id.map(lambda r: decisions.get(r, {}).get('decision_id', 'historical_current'))
-    trust=trust_table(table)
-    trust['production_strategy']=trust.round_id.map(lambda r: decisions.get(r, {}).get('viability_strategy', 'current'))
-    trust['interval_type']='stored official prediction interval; not reconstructed future-batch uncertainty'
+    trust = _trust_plot_source(table, decisions)
     displayed = timeline.loc[timeline.strategy_decision_id.ne('historical_current'), ['round_id', 'strategy_decision_id']].drop_duplicates()
     if not displayed.empty:
-        context += ' | Recorded GP decisions: ' + ', '.join(
-            f'{row.round_id}: {row.strategy_decision_id}' for row in displayed.itertuples(index=False)
-        )
+        spans = [round_span(group.round_id.str.removeprefix("ROUND_")) + " " + decision
+                 for decision, group in displayed.groupby("strategy_decision_id", sort=False)]
+        context += " | Recorded GP decisions " + ", ".join(spans)
     # A per-round metrics archive has no pooled row. Summarize only its frozen cohort.
     display_metrics=metrics
     if 'pooled_formal' not in metrics.get('scope',pd.Series(dtype=str)).values:
@@ -143,10 +173,9 @@ def write_prospective(observations,table,metrics,candidates,directory,context,
         feasible,_=build_feasible_paired_objectives(formulations if formulations is not None else pd.DataFrame(),observations)
         full_mechanics = full_mechanics_forecasts(table)
         use_full_mechanics = not full_mechanics.empty and full_mechanics['endpoint'].eq(VIABILITY).any()
-        parity_trust = trust_table(full_mechanics) if use_full_mechanics else trust
+        parity_trust = _trust_plot_source(full_mechanics, decisions) if use_full_mechanics else trust
         parity = parity_trust.loc[parity_trust.panel.eq('viability_prediction')].copy()
         parity['parity_cohort'] = 'full_mechanics' if use_full_mechanics else 'all_formal'
-        parity['production_strategy'] = parity.round_id.map(lambda r: decisions.get(r, {}).get('viability_strategy', 'current'))
         parity_metrics = summarize_prospective_metrics(full_mechanics) if use_full_mechanics else display_metrics
         source = pd.concat([
             timeline.assign(section='timeline'), parity.assign(section='trust'), feasible.assign(section='feasible'),

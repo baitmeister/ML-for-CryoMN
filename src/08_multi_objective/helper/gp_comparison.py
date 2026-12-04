@@ -8,7 +8,7 @@ import os
 import numpy as np
 import pandas as pd
 from .batch_gp import BatchGP, NAMES, VERSION
-from .gp_strategy import viability_rows, fit_viability, control_mask, snapshot_current
+from .gp_strategy import viability_rows, fit_viability, control_mask, current_viability_snapshot
 from .models import train_endpoint_models
 from .registry import load_registry
 from .group10_config import production_observations
@@ -46,11 +46,7 @@ def fit_models(forms,prior,registry):
             if name=='current':
                 clean=production_observations(prior)
                 models=train_endpoint_models(forms,clean,registry)
-                f=models.training_frame.dropna(subset=['viability_percent'])
-                m=snapshot_current(models.viability,f[registry.feature_names].to_numpy(float),f.viability_percent.to_numpy(float),f.batch_id.to_numpy())
-                # Future campaign measurement noise must not inherit literature noise.
-                camp=f.batch_id.str.startswith('ROUND_').to_numpy()
-                m.future_noise_variance=float(np.median(m.known_variance[camp])) if camp.any() else float(np.median(m.known_variance))
+                m=current_viability_snapshot(models,registry.feature_names)
             else:m=fit_viability(forms,prior,registry.feature_names,name)
             result[name]=m
         except (ValueError,RuntimeError,np.linalg.LinAlgError) as exc:
@@ -64,10 +60,8 @@ def forecast(m,slate,features,batch,strategy,stage,provenance,refs=()):
     keep=~ctrl if strategy!='control' else np.ones(len(slate),bool)
     s=slate.loc[keep];x=x[keep];ctrl=ctrl[keep]
     latent,lc=m.posterior(x,batch=batch,controls=ctrl)
-    mean,fc=m.posterior(x,batch=batch,controls=ctrl,future=True)
-    if m.future_noise_variance is not None:
-        fc=lc+np.eye(len(x))*m.future_noise_variance
-    ls=np.sqrt(np.maximum(0,np.diag(lc)));fs=np.sqrt(np.maximum(0,np.diag(fc)))
+    mean,fs=m.predict_observation(x,batch=batch,controls=ctrl,return_std=True)
+    ls=np.sqrt(np.maximum(0,np.diag(lc)))
     rows=[]
     for i,(_,r) in enumerate(s.iterrows()):
         rows.append(dict(strategy=strategy,model_name=NAMES[strategy],batch_id=batch,formulation_id=r.formulation_id,

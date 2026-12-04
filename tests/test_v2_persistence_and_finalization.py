@@ -432,11 +432,15 @@ def selection_case(tmp_path):
         (output / 'summary.json').write_text('{"flagged":false}')
     def freeze(root, batch, output, **kwargs):
         output.mkdir(parents=True)
-        pd.DataFrame({'predicted': [60.], 'created_at': [str(len(list(tmp_path.rglob('manifest.json'))))]}).to_csv(output / 'predictions.csv', index=False)
-        (output / 'model.json').write_text('{"fixed":true}')
-        manifest = {k: 'fixed' for k in ('cutoff', 'features', 'reference_ids', 'models', 'training_sha256', 'assumptions')}
-        manifest.update(batch_id=batch, proposal_sha256=storage.file_hash(kwargs['slate_path']),
-                        hashes={p.name: storage.file_hash(p) for p in output.iterdir()})
+        archive = source / 'gp_comparison'
+        manifest = json.loads((archive / 'manifest.json').read_text())
+        for name in manifest['hashes']:
+            shutil.copyfile(archive / name, output / name)
+        forecasts = pd.read_csv(output / 'predictions.csv')
+        forecasts['created_at'] = str(len(list(tmp_path.rglob('manifest.json'))))
+        forecasts.to_csv(output / 'predictions.csv', index=False)
+        manifest['hashes']['predictions.csv'] = storage.file_hash(output / 'predictions.csv')
+        manifest['proposal_sha256'] = storage.file_hash(kwargs['slate_path'])
         (output / 'manifest.json').write_text(json.dumps(manifest))
     with patch.object(workflow, 'select_next_round', side_effect=selected) as select, \
          patch('helper.group10_selection.apply_group10', side_effect=lambda result, *args: result), \

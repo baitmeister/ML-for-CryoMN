@@ -548,7 +548,23 @@ def generate_visualization_artifacts(formulations, observations, candidates, out
 
 def generate_proposal_artifacts(candidates: pd.DataFrame, proposal_dir: str | Path) -> list[Path]:
     """Render stored proposal decisions without recomputing assignments."""
-    return write_decision(candidates,Path(proposal_dir)/"plots")
+    from .viability_intervals import FIELDS, SOURCE, reported_proposal
+    from .persistence import publish_bytes
+    directory = Path(proposal_dir)
+    extra = []
+    if (directory / "proposal.csv").is_file() and directory.name == "proposal":
+        legacy = SOURCE not in candidates
+        candidates = reported_proposal(directory.parent)
+        if legacy and not (directory.parent / "completed/completed.csv").exists():
+            columns = ["selection_rank", "candidate_id", "formulation_id", "viability_prediction_status",
+                       "predicted_viability_percent", *FIELDS]
+            lab = candidates.reindex(columns=columns).copy()
+            withheld = lab.predicted_viability_percent.isna() | lab.viability_prediction_status.fillna("").str.startswith("unknown_")
+            lab.loc[withheld, ["viability_pi95_lower", "viability_pi95_upper"]] = np.nan
+            path = directory.parent / "reports/tables/lab_viability_forecasts.csv"
+            publish_bytes(path, lab.to_csv(index=False).encode())
+            extra.append(path)
+    return write_decision(candidates, directory / "plots") + extra
 
 
 

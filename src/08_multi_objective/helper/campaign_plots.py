@@ -82,7 +82,7 @@ def timeline_figure(table):
     cover_ax.plot(rounds,coverage.value*100,color=GREEN,marker='^',ls='-.',lw=1.6)
     cover_ax.axhline(95,color=GRAY,ls=':',lw=1)
     cover_ax.set_ylim(0,105)
-    cover_ax.set_ylabel('Interval coverage (%)')
+    cover_ax.set_ylabel('Next-batch viability coverage (%)')
     cov_handles=[line_handle('Observed coverage',GREEN,'^','-.'),line_handle('95% target',GRAY,'',':')]
     header(heads[1], 'Prediction error and interval reliability',
            handles=err_handles+cov_handles)
@@ -158,7 +158,7 @@ def trust_figure(table, metrics, mechanics_count=0):
     axes[0].set_ylabel('Prediction - observation (pp)')
     header(heads[0],'Signed error by round',note='All errors shown | dots: evidence; shapes: smoothed density')
     round_distribution(axes[1],v,'interval_width')
-    axes[1].set_ylabel('95% interval width (pp)\nWider = less precise prediction')
+    axes[1].set_ylabel('Next-batch 95% interval width (pp)')
     header(heads[1],'How uncertain was the model?',
            note=f'n={len(valid_width)} | dots: widths; bars: IQR; white: median')
     ax=axes[2]
@@ -186,7 +186,9 @@ def trust_figure(table, metrics, mechanics_count=0):
     note='No formal viability metrics available.'
     if len(formal) and float(formal.iloc[0].n_evaluated)>0:
         row=formal.iloc[0]
-        note=f"Formal frozen cohort | n={int(row.n_evaluated)} | MAE {row.mae:.1f} pp | bias {row.bias:+.1f} pp | R² {row.r2:.2f} | 95% coverage {100*row.interval_95_coverage:.1f}%"
+        covered = (f"{row.interval_95_coverage:.1%} ({int(row.get('n_interval_covered', 0))}/{len(valid_width)})"
+                   if len(valid_width) and pd.notna(row.interval_95_coverage) else 'unavailable')
+        note=f"Formal point forecasts n={int(row.n_evaluated)} | MAE {row.mae:.1f} pp | bias {row.bias:+.1f} pp | R² {row.r2:.2f} | Next-batch 95% coverage {covered}"
     fig.suptitle('C  '+TITLES['C'],x=.09,ha='left',y=.98,fontsize=15)
     fig.text(.09,.93,note,fontsize=10)
     fig.text(.09,.065,'pp = percentage points. Interval widths are model-reported uncertainty, not observed errors.',fontsize=9,color=GRAY)
@@ -199,7 +201,8 @@ def decision_figure(table):
     gs=fig.add_gridspec(2,5,height_ratios=[.55,8],width_ratios=[2.5,2,1.65,1.25,2.2],
                         left=.03,right=.985,bottom=.14,top=.88,hspace=.03,wspace=.10)
     names=['Candidate and ingredients','Viability prediction','Intact probability','Mechanical test','Selection reason']
-    notes=['Full IDs and concentrations in CSV','Mean and nominal 95% interval','Active empirical combination','Stored rank; no reordering','Plain-language policy attributes']
+    interval_note = 'Mean and next-batch 95% interval' if table.public_viability_std.notna().any() else 'Mean only: next-batch interval unavailable'
+    notes=['Full IDs and concentrations in CSV',interval_note,'Active empirical combination','Stored rank; no reordering','Plain-language policy attributes']
     axes=[]
     for i in range(5):
         header(fig.add_subplot(gs[0,i]),names[i],notes[i])
@@ -461,7 +464,7 @@ def pareto_figure(feasible, excluded, candidates):
         if len(public):
             ax.scatter(public[cx],public[cy],marker='D',facecolors='none',edgecolors=BLUE,s=50,label='Reportable proposal prediction')
             for _, row in public.iterrows():
-                sx = pd.to_numeric(row.get('viability_std'),errors='coerce')
+                sx = pd.to_numeric(row.get('viability_std_future'),errors='coerce')
                 sy = pd.to_numeric(row.get('critical_axial_load_std'),errors='coerce')
                 ax.errorbar(row[cx],row[cy],xerr=1.96*sx if np.isfinite(sx) and sx>=0 else None,
                             yerr=1.96*sy if np.isfinite(sy) and sy>=0 else None,
@@ -479,7 +482,7 @@ def pareto_figure(feasible, excluded, candidates):
     fig.suptitle('A  Feasible Pareto evidence map',x=.10,ha='left',y=.98,fontsize=15)
     fig.text(.10,.93,f'Feasible paired observations: {len(feasible)} | Excluded or incomplete rows: {len(excluded)}'+(' | Frontier not estimable' if feasible.empty else ''),fontsize=10,color=GRAY)
     fig.text(.10,.075,'Connecting lines guide the eye; they do not establish tested intermediate formulations.',fontsize=9,color=GRAY)
-    fig.text(.10,.045,'Prediction bars: marginal nominal 95% intervals, not a joint region. Missing evidence is not substituted.',fontsize=9,color=GRAY)
+    fig.text(.10,.045,'When available, horizontal bars show next-batch viability 95% intervals. Vertical bars show the mechanical proposal interval.',fontsize=9,color=GRAY)
     return fig
 
 
