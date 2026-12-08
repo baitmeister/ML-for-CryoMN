@@ -1,0 +1,13 @@
+{
+  "evaluated_at": "2026-12-08T06:12:01.980312+00:00",
+  "frozen_manifest_sha256": "768a2ebca26d6297f6a9fb272c1045d7d815521d2b401fa6096705aec5118d0d",
+  "hashes": {
+    "offsets.csv": "61d6c9c1f002cc7211711d1269d4103473dad40030acca2cca36614bf2df90f1",
+    "predictions.csv": "579330c1f303cd35c766f92ce93ddefae81d7b232d549b084138c67fb3d63996"
+  },
+  "inputs": {
+    "frozen_manifest_sha256": "768a2ebca26d6297f6a9fb272c1045d7d815521d2b401fa6096705aec5118d0d",
+    "target_observations_sha256": "82367c7e5fbe0d2e10b3db50edc13ce7607466f284a9246f920246330783bbe7"
+  },
+  "stage": "evaluation"
+}

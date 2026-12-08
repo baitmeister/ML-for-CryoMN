@@ -1,0 +1,79 @@
+{
+  "version": "batch_gp_v1",
+  "batch_id": "ROUND_022",
+  "cutoff": 21,
+  "created_at": "2026-12-08T06:12:25.878256+00:00",
+  "features": [
+    "dmso_M",
+    "ectoin_M",
+    "ethylene_glycol_M",
+    "glycerol_M",
+    "propylene_glycol_M",
+    "trehalose_M",
+    "sucrose_M",
+    "raffinose_M",
+    "taurine_M",
+    "myo_inositol_M",
+    "methoxyphenyl_beta_d_glucopyranoside_M",
+    "betaine_M",
+    "proline_M",
+    "glucose_M",
+    "creatine_M",
+    "acetamide_M",
+    "sericin_pct",
+    "methylcellulose_pct",
+    "dextran_pct",
+    "pvp_pct",
+    "hyaluronic_acid_pct",
+    "fbs_pct",
+    "hsa_pct",
+    "human_serum_pct"
+  ],
+  "reference_ids": [
+    "reference_b5a5b7b1176f",
+    "v2_f3bcb989040c",
+    "v2_a9b18c305205"
+  ],
+  "models": [
+    "current",
+    "campaign",
+    "campaign_noise",
+    "batch",
+    "control"
+  ],
+  "fit_errors": [],
+  "proposal_sha256": "5637f1c4f8f09607b320567e1cb2ce1820834abddb162a3a1effd0ac08e5feed",
+  "training_sha256": "fc93203f4be405c5a26b3af2507b1a89de369dee441abe9b6a38eab3a529ce1d",
+  "code_sha256": {
+    "gp_comparison.py": "c209c49dba7844feb56333432faafc755d14fea7dd2588ee3e049a3044e7f0ec",
+    "batch_gp.py": "2c046043ea571036149919fe9cfeaf8d634c6be98a56ecd55f2bd2612fc27a14",
+    "gp_strategy.py": "c5f75c21d7608cda17361ee31818c5f768d001157f267a154d3c22ec1df3dc1e"
+  },
+  "data_source_sha256": "ccb6b1374fb7b9527ac918ab6f00b2e52e6c7902b4056c4caea0cb8720be3f2c",
+  "assumptions": {
+    "one_biological_batch_per_group": true,
+    "no_target_outcomes_viewed": true,
+    "residual_sd_bounds_pp": [
+      0.5,
+      30.0
+    ],
+    "batch_sd_bounds_pp": [
+      0.01,
+      50.0
+    ],
+    "reference_prior_sd_pp": 50.0,
+    "hyperparameters": "bounded maximum likelihood; parameter uncertainty not integrated",
+    "replicates": "formulation-batch means; no unverified independence-based variance division"
+  },
+  "hashes": {
+    "campaign.json": "f478eac2d3413c2fbde1d62a1d876ea1a3432cd792b5f830aeb50b91295cb8f8",
+    "predictions.csv": "62c986bfc9e418ab540d09368cfbf379973d7889cf109553944ed6c126d50e64",
+    "slate.csv": "e50c40895c693ce7b81e3e54c47e2654cf3891d847d0c0c1026e0d6c7b4c97fd",
+    "campaign_noise.json": "9e31501055776da579c9807af5fe0c5925d6c30d0e963289840c932bcd66b294",
+    "offsets.csv": "b78270f32aebabd993183876a16692797ad9ef93e0c10591064722fdfd84ed47",
+    "batch.json": "64a03b58cd6c50238f503165c31bdcc1216ed9649c381b9cd2a9a333477f74ec",
+    "current.json": "d0bb6b1e4511c49cb2197b5f287d86348ffc3aec926a88292ed4822f288d2001",
+    "training_observations.csv": "fc93203f4be405c5a26b3af2507b1a89de369dee441abe9b6a38eab3a529ce1d",
+    "control.json": "113ab4b805cf79cd6204fbcb80aa499a805b2c16023d54b7d87fdf5c3bba787c"
+  }
+}

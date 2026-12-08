@@ -1,0 +1,4 @@
+scope,round_id,endpoint,mechanical_definition_id,interval_type,nominal_coverage,unit,n_eligible,n_scored,n_covered,coverage,mean_width,mean_interval_score,missed_below,missed_above,provenance_class,active_phase
+round,ROUND_021,viability_percent,,proposal,0.95,pp,11,11,3,0.2727272727272727,43.70188266430653,328.75874798948536,8,0,formal_frozen,mechanics_enabled
+round,ROUND_021,viability_percent,,future_batch,0.95,pp,11,11,8,0.7272727272727273,67.5663315339075,122.92331282443864,3,0,formal_frozen,mechanics_enabled
+round,ROUND_021,critical_axial_load_N_per_needle,terminal_force_08mm_after_1N_v1,proposal,0.95,N_per_needle,5,5,5,1.0,1.0219203793940632,1.0219203793940632,0,0,formal_frozen,mechanics_enabled

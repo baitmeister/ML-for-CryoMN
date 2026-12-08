@@ -1,0 +1,4 @@
+mechanical_definition_id,scope,round_id,provenance_class,formal_cohort,endpoint,endpoint_role,n_proposed,n_evaluated,completion_rate,mae,rmse,bias,r2,interval_95_coverage,n_interval_scored,n_interval_covered,interval_95_mean_width,interval_95_median_width,brier_score,accuracy
+terminal_force_08mm_after_1N_v1,round,ROUND_021,formal_frozen,True,critical_axial_load_N_per_needle,mechanical_secondary,12,5,0.4166666666666667,0.10089244562669068,0.1298398590462494,-0.03276939213126254,0.7530246285815823,1.0,5,5,1.0219203793940632,1.0889303878431593,,
+,round,ROUND_021,formal_frozen,True,intact_patch_formation_pass,gate_secondary,12,11,0.9166666666666666,,,,,,0,0,,,0.020450184896108184,1.0
+,round,ROUND_021,formal_frozen,True,viability_percent,primary,12,11,0.9166666666666666,24.906869879216142,26.676991565894852,24.906869879216142,-2.8539589480713996,0.7272727272727273,11,8,67.5663315339075,66.16782510899381,,

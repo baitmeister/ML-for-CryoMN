@@ -359,6 +359,24 @@ ROUND_020,20.0,mechanics_enabled,formal_frozen,prospective_performance,bias,,14.
 ROUND_020,20.0,mechanics_enabled,formal_frozen,prospective_performance,interval_95_coverage,,1.0,,,,,control,group11-control-informed-user-v1,timeline,,,,,,,,,,,,,,,,,,,
 ROUND_020,20.0,mechanics_enabled,formal_frozen,feasibility_mechanics,intact_pass_proportion,,0.9166666666666666,0.6461140782014047,0.9851352905492264,11.0,1.0,control,group11-control-informed-user-v1,timeline,,,,,,,,,,,,,,,,,,,
 ROUND_020,20.0,mechanics_enabled,formal_frozen,feasibility_mechanics,mechanical_measurement_count,,10.0,,,,,control,group11-control-informed-user-v1,timeline,,,,,,,,,,,,,,,,,,,
+ROUND_021,21.0,mechanics_enabled,formal_frozen,observed_viability,individual_formulation,reference_b5a5b7b1176f,40.17,,,,,control,group11-control-informed-user-v1,timeline,,,,,,,,,,,,,,,,,,,
+ROUND_021,21.0,mechanics_enabled,formal_frozen,observed_viability,individual_formulation,v2_2a08ea973e75,5.02,,,,,control,group11-control-informed-user-v1,timeline,,,,,,,,,,,,,,,,,,,
+ROUND_021,21.0,mechanics_enabled,formal_frozen,observed_viability,individual_formulation,v2_318114a6c55d,39.9225,,,,,control,group11-control-informed-user-v1,timeline,,,,,,,,,,,,,,,,,,,
+ROUND_021,21.0,mechanics_enabled,formal_frozen,observed_viability,individual_formulation,v2_3828c8fefab8,37.555,,,,,control,group11-control-informed-user-v1,timeline,,,,,,,,,,,,,,,,,,,
+ROUND_021,21.0,mechanics_enabled,formal_frozen,observed_viability,individual_formulation,v2_42d31226fd07,18.8675,,,,,control,group11-control-informed-user-v1,timeline,,,,,,,,,,,,,,,,,,,
+ROUND_021,21.0,mechanics_enabled,formal_frozen,observed_viability,individual_formulation,v2_521ed1ce10d9,25.065,,,,,control,group11-control-informed-user-v1,timeline,,,,,,,,,,,,,,,,,,,
+ROUND_021,21.0,mechanics_enabled,formal_frozen,observed_viability,individual_formulation,v2_52f84cd72089,16.715,,,,,control,group11-control-informed-user-v1,timeline,,,,,,,,,,,,,,,,,,,
+ROUND_021,21.0,mechanics_enabled,formal_frozen,observed_viability,individual_formulation,v2_8f45032ff259,45.8125,,,,,control,group11-control-informed-user-v1,timeline,,,,,,,,,,,,,,,,,,,
+ROUND_021,21.0,mechanics_enabled,formal_frozen,observed_viability,individual_formulation,v2_a9b18c305205,13.7575,,,,,control,group11-control-informed-user-v1,timeline,,,,,,,,,,,,,,,,,,,
+ROUND_021,21.0,mechanics_enabled,formal_frozen,observed_viability,individual_formulation,v2_cdd87ae38e38,36.91,,,,,control,group11-control-informed-user-v1,timeline,,,,,,,,,,,,,,,,,,,
+ROUND_021,21.0,mechanics_enabled,formal_frozen,observed_viability,individual_formulation,v2_d7c3f2d00763,3.8550000000000004,,,,,control,group11-control-informed-user-v1,timeline,,,,,,,,,,,,,,,,,,,
+ROUND_021,21.0,mechanics_enabled,formal_frozen,observed_viability,individual_formulation,v2_fddf383bf98b,25.5,,,,,control,group11-control-informed-user-v1,timeline,,,,,,,,,,,,,,,,,,,
+ROUND_021,21.0,mechanics_enabled,formal_frozen,observed_viability,median_iqr,,25.2825,15.975625,38.146875,,,control,group11-control-informed-user-v1,timeline,,,,,,,,,,,,,,,,,,,
+ROUND_021,21.0,mechanics_enabled,formal_frozen,prospective_performance,mae,,24.906869879216142,,,,,control,group11-control-informed-user-v1,timeline,,,,,,,,,,,,,,,,,,,
+ROUND_021,21.0,mechanics_enabled,formal_frozen,prospective_performance,bias,,24.906869879216142,,,,,control,group11-control-informed-user-v1,timeline,,,,,,,,,,,,,,,,,,,
+ROUND_021,21.0,mechanics_enabled,formal_frozen,prospective_performance,interval_95_coverage,,0.7272727272727273,,,,,control,group11-control-informed-user-v1,timeline,,,,,,,,,,,,,,,,,,,
+ROUND_021,21.0,mechanics_enabled,formal_frozen,feasibility_mechanics,intact_pass_proportion,,1.0,0.7574992425007574,1.0,12.0,0.0,control,group11-control-informed-user-v1,timeline,,,,,,,,,,,,,,,,,,,
+ROUND_021,21.0,mechanics_enabled,formal_frozen,feasibility_mechanics,mechanical_measurement_count,,10.0,,,,,control,group11-control-informed-user-v1,timeline,,,,,,,,,,,,,,,,,,,
 ROUND_013,,,,viability_prediction,,,,,,,,control,,trust,followup_v2_655729013931,63.18197477345986,78.0175,13.767601272731886,14.835525226540142,,,53.968996989108994,,,,-14.835525226540142,next-batch viability observation,full_mechanics,,,,,
 ROUND_013,,,,viability_prediction,,,,,,,,control,,trust,retest_v2_3e8ef993abba,48.78265305280251,58.71000000000001,13.171343042781594,9.927346947197499,,,51.63166472770384,,,,-9.927346947197499,next-batch viability observation,full_mechanics,,,,,
 ROUND_013,,,,viability_prediction,,,,,,,,control,,trust,cand_000348,41.62513264533551,46.4475,18.676012795222707,4.822367354664486,,,73.209970157273,,,,-4.822367354664486,next-batch viability observation,full_mechanics,,,,,
@@ -447,6 +465,17 @@ ROUND_020,,,,viability_prediction,,,,,,,,control,,trust,cand_000386,44.327318775
 ROUND_020,,,,viability_prediction,,,,,,,,control,,trust,cand_000941,30.96932354695625,33.5025,21.541637383089313,2.5331764530437475,,,84.44321854171011,,,,-2.5331764530437475,next-batch viability observation,full_mechanics,,,,,
 ROUND_020,,,,viability_prediction,,,,,,,,control,,trust,cand_000645,43.65975684744761,38.015,17.17528140804261,5.64475684744761,,,67.32710311952704,,,,5.64475684744761,next-batch viability observation,full_mechanics,,,,,
 ROUND_020,,,,viability_prediction,,,,,,,,control,,trust,cand_001149,54.04962383371856,41.0,20.92012255344821,13.049623833718563,,,82.00688040951698,,,,13.049623833718563,next-batch viability observation,full_mechanics,,,,,
+ROUND_021,,,,viability_prediction,,,,,,,,control,,trust,followup_v2_a9b18c305205,51.009893858189784,13.7575,15.223880112387265,37.252393858189784,,,59.67761004055808,,,,37.252393858189784,next-batch viability observation,full_mechanics,,,,,
+ROUND_021,,,,viability_prediction,,,,,,,,control,,trust,retest_v2_521ed1ce10d9,47.24247047170396,25.065,14.385104905172788,22.17747047170396,,,56.38961122827733,,,,22.17747047170396,next-batch viability observation,full_mechanics,,,,,
+ROUND_021,,,,viability_prediction,,,,,,,,control,,trust,cand_000583,30.349886807971476,16.715,19.267417238061807,13.634886807971476,,,75.52827557320228,,,,13.634886807971476,next-batch viability observation,full_mechanics,,,,,
+ROUND_021,,,,viability_prediction,,,,,,,,control,,trust,cand_000363,39.368459945616976,3.855,16.625832884440662,35.51345994561698,,,65.1732649070074,,,,35.51345994561698,next-batch viability observation,full_mechanics,,,,,
+ROUND_021,,,,viability_prediction,,,,,,,,control,,trust,cand_000111,36.17822886906819,5.02,19.44801204551198,31.158228869068193,,,76.23620721840696,,,,31.158228869068193,next-batch viability observation,full_mechanics,,,,,
+ROUND_021,,,,viability_prediction,,,,,,,,control,,trust,cand_000140,73.15660610959378,36.91,16.00196560444982,36.246606109593785,,,62.72770516944329,,,,36.246606109593785,next-batch viability observation,full_mechanics,,,,,
+ROUND_021,,,,viability_prediction,,,,,,,,control,,trust,cand_000280,74.02908086957467,45.8125,16.250703626549218,28.21658086957467,,,63.70275821607293,,,,28.21658086957467,next-batch viability observation,full_mechanics,,,,,
+ROUND_021,,,,viability_prediction,,,,,,,,control,,trust,cand_000721,45.14295458346592,25.5,17.695924271472606,19.642954583465922,,,69.36802314417261,,,,19.642954583465922,next-batch viability observation,full_mechanics,,,,,
+ROUND_021,,,,viability_prediction,,,,,,,,control,,trust,cand_000286,41.83403034852488,18.8675,16.879547221682095,22.966530348524877,,,66.16782510899381,,,,22.966530348524877,next-batch viability observation,full_mechanics,,,,,
+ROUND_021,,,,viability_prediction,,,,,,,,control,,trust,cand_000246,45.185837678555274,39.9225,20.769068284507366,5.263337678555274,,,81.41474767526887,,,,5.263337678555274,next-batch viability observation,full_mechanics,,,,,
+ROUND_021,,,,viability_prediction,,,,,,,,control,,trust,cand_000329,59.458119129112646,37.555,17.051943518259936,21.903119129112646,,,66.84361859157895,,,,21.903119129112646,next-batch viability observation,full_mechanics,,,,,
 ,,,,,,v2_958a475d561d,,,,,,,,feasible,,,,,,,,,,,,,,,ROUND_009,0.2150895,57.575,1.0,terminal_force_08mm_after_1N_v1
 ,,,,,,v2_058f0d84ea0e,,,,,,,,feasible,,,,,,,,,,,,,,,ROUND_009,0.15135425,37.480000000000004,1.0,terminal_force_08mm_after_1N_v1
 ,,,,,,v2_f87d5e9bf5a4,,,,,,,,feasible,,,,,,,,,,,,,,,ROUND_009,0.24119499999999983,14.515,1.0,terminal_force_08mm_after_1N_v1
@@ -499,3 +528,8 @@ ROUND_020,,,,viability_prediction,,,,,,,,control,,trust,cand_001149,54.049623833
 ,,,,,,v2_8e63db554459,,,,,,,,feasible,,,,,,,,,,,,,,,ROUND_020,0.22725849999999995,31.795,1.0,terminal_force_08mm_after_1N_v1
 ,,,,,,v2_37e051364feb,,,,,,,,feasible,,,,,,,,,,,,,,,ROUND_020,0.6951098333333334,42.8475,1.0,terminal_force_08mm_after_1N_v1
 ,,,,,,v2_c6e17ec381c3,,,,,,,,feasible,,,,,,,,,,,,,,,ROUND_020,0.1276613333333333,51.83,1.0,terminal_force_08mm_after_1N_v1
+,,,,,,v2_a9b18c305205,,,,,,,,feasible,,,,,,,,,,,,,,,ROUND_021,0.6177555,13.7575,1.0,terminal_force_08mm_after_1N_v1
+,,,,,,v2_52f84cd72089,,,,,,,,feasible,,,,,,,,,,,,,,,ROUND_021,1.0338120000000002,16.715,1.0,terminal_force_08mm_after_1N_v1
+,,,,,,v2_d7c3f2d00763,,,,,,,,feasible,,,,,,,,,,,,,,,ROUND_021,0.7351813333333334,3.8550000000000004,1.0,terminal_force_08mm_after_1N_v1
+,,,,,,v2_2a08ea973e75,,,,,,,,feasible,,,,,,,,,,,,,,,ROUND_021,0.7706204999999999,5.02,1.0,terminal_force_08mm_after_1N_v1
+,,,,,,v2_cdd87ae38e38,,,,,,,,feasible,,,,,,,,,,,,,,,ROUND_021,0.23166233333333333,36.91,1.0,terminal_force_08mm_after_1N_v1

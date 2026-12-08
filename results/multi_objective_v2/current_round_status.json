@@ -2,11 +2,11 @@
   "status_version": 2,
   "source_of_truth": "observations_csv",
   "source_observations_path": "/Users/doggonebastard/Antigravity/ML for CryoMN/data/processed_v2/observations.csv",
-  "generated_at_utc": "2026-11-27T12:29:21.787698+00:00",
-  "latest_observed_round_id": "ROUND_020",
-  "latest_observed_round_number": 20,
-  "next_round_id": "ROUND_021",
-  "observed_round_count": 20,
+  "generated_at_utc": "2026-12-08T06:12:27.791017+00:00",
+  "latest_observed_round_id": "ROUND_021",
+  "latest_observed_round_number": 21,
+  "next_round_id": "ROUND_022",
+  "observed_round_count": 21,
   "observed_round_ids": [
     "ROUND_001",
     "ROUND_002",
@@ -27,29 +27,30 @@
     "ROUND_017",
     "ROUND_018",
     "ROUND_019",
-    "ROUND_020"
+    "ROUND_020",
+    "ROUND_021"
   ],
   "non_round_batch_ids": [
     "legacy_literature",
     "legacy_wetlab"
   ],
   "active_phase": "mechanics_enabled",
-  "phase_reason": "auto-selected mechanics_enabled: full_gate paired_observations=52/16, distinct_formulations=52/12, batches=12/3",
+  "phase_reason": "auto-selected mechanics_enabled: full_gate paired_observations=57/16, distinct_formulations=57/12, batches=13/3",
   "phase_resolution": {
     "requested_phase_mode": "auto",
     "active_phase": "mechanics_enabled",
-    "paired_observation_count": 52,
-    "distinct_formulation_count": 52,
-    "distinct_paired_formulation_count": 52,
-    "batch_count": 12,
-    "paired_mechanical_batch_count": 12,
-    "completed_screening_round_count": 20,
+    "paired_observation_count": 57,
+    "distinct_formulation_count": 57,
+    "distinct_paired_formulation_count": 57,
+    "batch_count": 13,
+    "paired_mechanical_batch_count": 13,
+    "completed_screening_round_count": 21,
     "bootstrap_gate_met": true,
     "hybrid_gate_met": true,
     "full_gate_met": true,
-    "bootstrap_batch_index": 13,
+    "bootstrap_batch_index": 14,
     "transition_policy_version": "mechanics_transition_v1",
-    "target_proposal_round": 21,
+    "target_proposal_round": 22,
     "minimum_completed_screening_rounds": 8,
     "bootstrap_gate": {
       "min_paired_observations": 8,
@@ -84,7 +85,7 @@
         "batches": 0
       }
     },
-    "reason": "auto-selected mechanics_enabled: full_gate paired_observations=52/16, distinct_formulations=52/12, batches=12/3",
+    "reason": "auto-selected mechanics_enabled: full_gate paired_observations=57/16, distinct_formulations=57/12, batches=13/3",
     "override_used": false
   },
   "proposal_policy": {
@@ -334,6 +335,17 @@
           "completed_automatic_retest_count": 0,
           "retired": false,
           "automatic_retest_exhausted": false
+        },
+        {
+          "formulation_id": "v2_521ed1ce10d9",
+          "failed_batches": [],
+          "cumulative_intact_failure_count": 0,
+          "completed_retest_batches": [
+            "ROUND_021"
+          ],
+          "completed_automatic_retest_count": 1,
+          "retired": false,
+          "automatic_retest_exhausted": true
         },
         {
           "formulation_id": "v2_55f87bb2c839",
@@ -736,7 +748,7 @@
     },
     "mechanical_policy": {
       "mechanical_selection_mode": "empirical_feasibility_weighted_with_actual_intact_backups",
-      "mechanical_observation_count": 52,
+      "mechanical_observation_count": 57,
       "intact_probability_threshold": 0.5,
       "intact_probability_threshold_role": "compatibility_only_not_applied",
       "pass_pool_size": 10,
@@ -783,68 +795,68 @@
     "optimizer_fallback_status": "not_applicable",
     "ranked_candidates": [
       {
-        "candidate_id": "followup_v2_a9b18c305205",
+        "candidate_id": "followup_v2_f3bcb989040c",
         "mechanical_selection_rank": 1,
         "mechanical_transition_role": "screened_hit_mechanics",
         "mechanical_backup_status": "primary"
       },
       {
-        "candidate_id": "cand_000583",
+        "candidate_id": "cand_000779",
         "mechanical_selection_rank": 2,
         "mechanical_transition_role": "",
         "mechanical_backup_status": "primary"
       },
       {
-        "candidate_id": "cand_000363",
+        "candidate_id": "cand_000110",
         "mechanical_selection_rank": 3,
         "mechanical_transition_role": "",
         "mechanical_backup_status": "primary"
       },
       {
-        "candidate_id": "cand_000111",
+        "candidate_id": "cand_000691",
         "mechanical_selection_rank": 4,
         "mechanical_transition_role": "",
         "mechanical_backup_status": "primary"
       },
       {
-        "candidate_id": "cand_000140",
+        "candidate_id": "cand_000562",
         "mechanical_selection_rank": 5,
         "mechanical_transition_role": "ordered_backup",
         "mechanical_backup_status": "ordered_backup"
       },
       {
-        "candidate_id": "cand_000280",
+        "candidate_id": "cand_000581",
         "mechanical_selection_rank": 6,
         "mechanical_transition_role": "ordered_backup",
         "mechanical_backup_status": "ordered_backup"
       },
       {
-        "candidate_id": "cand_000721",
+        "candidate_id": "cand_000092",
         "mechanical_selection_rank": 7,
         "mechanical_transition_role": "ordered_backup",
         "mechanical_backup_status": "ordered_backup"
       },
       {
-        "candidate_id": "cand_000286",
+        "candidate_id": "cand_000490",
         "mechanical_selection_rank": 8,
         "mechanical_transition_role": "ordered_backup",
         "mechanical_backup_status": "ordered_backup"
       },
       {
-        "candidate_id": "cand_000246",
+        "candidate_id": "cand_000403",
         "mechanical_selection_rank": 9,
         "mechanical_transition_role": "ordered_backup",
         "mechanical_backup_status": "ordered_backup"
       },
       {
-        "candidate_id": "cand_000329",
+        "candidate_id": "cand_000091",
         "mechanical_selection_rank": 10,
         "mechanical_transition_role": "ordered_backup",
         "mechanical_backup_status": "ordered_backup"
       }
     ]
   },
-  "proposed_batch_id": "ROUND_021",
+  "proposed_batch_id": "ROUND_022",
   "proposed_batch_override_used": false,
   "proposed_batch_matches_next_round": true
 }

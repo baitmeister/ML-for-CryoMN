@@ -8,15 +8,15 @@ Reporting correction (4 December 2026): earlier evaluations used the proposal sc
 A missing verified pre-batch interval is excluded from coverage. Its point forecast remains eligible.
 Technical replicate handling: continuous endpoints use the mean; the intact-patch gate uses all-pass within formulation and round
 
-Completed rounds included: ROUND_001, ROUND_002, ROUND_003, ROUND_004, ROUND_005, ROUND_006, ROUND_007, ROUND_008, ROUND_009, ROUND_010, ROUND_011, ROUND_012, ROUND_013, ROUND_014, ROUND_015, ROUND_016, ROUND_017, ROUND_018, ROUND_019, ROUND_020
-Formal rounds included: 18
+Completed rounds included: ROUND_001, ROUND_002, ROUND_003, ROUND_004, ROUND_005, ROUND_006, ROUND_007, ROUND_008, ROUND_009, ROUND_010, ROUND_011, ROUND_012, ROUND_013, ROUND_014, ROUND_015, ROUND_016, ROUND_017, ROUND_018, ROUND_019, ROUND_020, ROUND_021
+Formal rounds included: 19
 
-Primary pooled formal viability MAE: 19.873 percentage points (n=205)
-Verified next-batch 95% viability coverage 102/110 of 205 formal point forecasts with outcomes. 95 have no verified interval.
-All formal rounds, historical scoring band (previous coverage basis): 152/205 (74.1%). Mean width 57.65 pp. Mean interval score 176.22 pp.
-All formal rounds (R11–20), next-batch interval: 102/110 (92.7%). Mean width 71.04 pp. Mean interval score 92.30 pp.
-Recorded control strategy, historical scoring band (previous coverage basis): 91/110 (82.7%). Mean width 49.70 pp. Mean interval score 130.08 pp.
-Recorded control strategy (R11–20), next-batch interval: 102/110 (92.7%). Mean width 71.04 pp. Mean interval score 92.30 pp.
+Primary pooled formal viability MAE: 20.130 percentage points (n=216)
+Verified next-batch 95% viability coverage 110/121 of 216 formal point forecasts with outcomes. 95 have no verified interval.
+All formal rounds, historical scoring band (previous coverage basis): 155/216 (71.8%). Mean width 56.94 pp. Mean interval score 183.99 pp.
+All formal rounds (R11–21), next-batch interval: 110/121 (90.9%). Mean width 70.72 pp. Mean interval score 95.08 pp.
+Recorded control strategy, historical scoring band (previous coverage basis): 94/121 (77.7%). Mean width 49.15 pp. Mean interval score 148.14 pp.
+Recorded control strategy (R11–21), next-batch interval: 110/121 (90.9%). Mean width 70.72 pp. Mean interval score 95.08 pp.
 
 Interpretation:
 - Reconstructed and migration-frozen rounds are reported separately from the formal pooled metric.

@@ -1,0 +1,3 @@
+batch_id,offset,sd,controls,ordinary,strategy,stage,target_batch
+ROUND_021,-13.452100729595841,6.09014847666651,0,2,batch,reference_conditioned,ROUND_021
+ROUND_021,-10.650640442113012,5.237735567402043,1,2,control,reference_conditioned,ROUND_021

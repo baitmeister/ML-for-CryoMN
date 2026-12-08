@@ -1,0 +1,28 @@
+panel,candidate_id,round_id,prediction,observed,uncertainty_std,absolute_error,nominal_coverage,empirical_coverage,interval_width,coverage_lower,coverage_upper,binary_outcome,signed_error,production_strategy,interval_type
+viability_prediction,followup_v2_a9b18c305205,ROUND_021,51.009893858189784,13.7575,15.223880112387265,37.252393858189784,,,59.67761004055808,,,,37.252393858189784,control,next-batch viability observation
+viability_prediction,retest_v2_521ed1ce10d9,ROUND_021,47.24247047170396,25.065,14.385104905172788,22.17747047170396,,,56.38961122827733,,,,22.17747047170396,control,next-batch viability observation
+viability_prediction,cand_000583,ROUND_021,30.349886807971476,16.715,19.267417238061807,13.634886807971476,,,75.52827557320228,,,,13.634886807971476,control,next-batch viability observation
+viability_prediction,cand_000363,ROUND_021,39.368459945616976,3.855,16.625832884440662,35.51345994561698,,,65.1732649070074,,,,35.51345994561698,control,next-batch viability observation
+viability_prediction,cand_000111,ROUND_021,36.17822886906819,5.02,19.44801204551198,31.158228869068193,,,76.23620721840696,,,,31.158228869068193,control,next-batch viability observation
+viability_prediction,cand_000140,ROUND_021,73.15660610959378,36.91,16.00196560444982,36.246606109593785,,,62.72770516944329,,,,36.246606109593785,control,next-batch viability observation
+viability_prediction,cand_000280,ROUND_021,74.02908086957467,45.8125,16.250703626549218,28.21658086957467,,,63.70275821607293,,,,28.21658086957467,control,next-batch viability observation
+viability_prediction,cand_000721,ROUND_021,45.14295458346592,25.5,17.695924271472606,19.642954583465922,,,69.36802314417261,,,,19.642954583465922,control,next-batch viability observation
+viability_prediction,cand_000286,ROUND_021,41.83403034852488,18.8675,16.879547221682095,22.966530348524877,,,66.16782510899381,,,,22.966530348524877,control,next-batch viability observation
+viability_prediction,cand_000246,ROUND_021,45.185837678555274,39.9225,20.769068284507366,5.263337678555274,,,81.41474767526887,,,,5.263337678555274,control,next-batch viability observation
+viability_prediction,cand_000329,ROUND_021,59.458119129112646,37.555,17.051943518259936,21.903119129112646,,,66.84361859157895,,,,21.903119129112646,control,next-batch viability observation
+coverage,,FORMAL_COHORT,,,,,0.5,0.09090909090909091,23.251427590801487,0.01623175226282597,0.3773646254862038,,,control,next-batch viability observation
+coverage,,FORMAL_COHORT,,,,,0.68,0.18181818181818182,34.28156685380514,0.05136660067100063,0.4769861375782448,,,control,next-batch viability observation
+coverage,,FORMAL_COHORT,,,,,0.8,0.2727272727272727,44.17843773233912,0.09745880573921467,0.5656502930102463,,,control,next-batch viability observation
+coverage,,FORMAL_COHORT,,,,,0.9,0.6363636363636364,56.702410960894575,0.35379677689163724,0.8483377638586862,,,control,next-batch viability observation
+coverage,,FORMAL_COHORT,,,,,0.95,0.7272727272727273,67.5663315339075,0.4343497069897537,0.9025411942607853,,,control,next-batch viability observation
+intact_probability,followup_v2_a9b18c305205,ROUND_021,0.9389109626484444,,,,,,,,,1.0,,,
+intact_probability,retest_v2_521ed1ce10d9,ROUND_021,0.991006497397936,,,,,,,,,1.0,,,
+intact_probability,cand_000583,ROUND_021,0.9811217450730388,,,,,,,,,1.0,,,
+intact_probability,cand_000363,ROUND_021,0.99580755849576,,,,,,,,,1.0,,,
+intact_probability,cand_000111,ROUND_021,0.99397848164733,,,,,,,,,1.0,,,
+intact_probability,cand_000140,ROUND_021,0.7283863011988533,,,,,,,,,1.0,,,
+intact_probability,cand_000280,ROUND_021,0.8081367267041708,,,,,,,,,1.0,,,
+intact_probability,cand_000721,ROUND_021,0.8902087448672669,,,,,,,,,1.0,,,
+intact_probability,cand_000286,ROUND_021,0.9997473925578506,,,,,,,,,1.0,,,
+intact_probability,cand_000246,ROUND_021,0.7449352617400388,,,,,,,,,1.0,,,
+intact_probability,cand_000329,ROUND_021,0.8182547516674007,,,,,,,,,1.0,,,
