@@ -1,0 +1,7 @@
+viability_date,mechanics_date,round,recipe,family,cell_batch,all_intact,viability_pct,valid_images,force1_N_per_loaded_needle,force2_N_per_loaded_needle,mean_force_N_per_loaded_needle,both_traces_complete,delta_viability_pp_vs_1,delta_force_N_per_loaded_needle_vs_1,interpretation_or_missing_reason
+2026-12-17,2026-12-18,Confirmation Round 2,1,DMSO / sucrose,,,,,,,,,,,
+2026-12-17,2026-12-18,Confirmation Round 2,2,Glycerol / HSA,,,,,,,,,,,
+2026-12-17,2026-12-18,Confirmation Round 2,3,Glucose / creatine,,,,,,,,,,,
+2026-12-17,2026-12-18,Confirmation Round 2,4,Ectoin / EG / FBS,,,,,,,,,,,
+2026-12-17,2026-12-18,Confirmation Round 2,5,Ectoin / EG / HSA,,,,,,,,,,,
+2026-12-17,2026-12-18,Confirmation Round 2,6,Glycerol / glucose / creatine,,,,,,,,,,,

@@ -12,6 +12,7 @@ from .plot_theme import apply_plot_theme
 from .evaluation_metrics import compute_observed_pareto_front
 from .forecast_diagnostics import VIABILITY_TOLERANCE_PP
 from .plot_data import _round_number
+from .round_labels import confirmation_span, round_tick
 from .terminal_force import DEFINITION as TERMINAL_FORCE_DEFINITION
 
 BLUE, RED, GREEN, GRAY = '#0072B2', '#D55E00', '#009E73', '#666666'
@@ -61,7 +62,8 @@ def timeline_figure(table):
     med = round_series(table, 'median_iqr', rounds)
     axes[0].plot(rounds, med.value, color=BLUE, marker='o', lw=1.5)
     axes[0].vlines(rounds, med.lower, med.upper, color=BLUE, lw=2)
-    if 'strategy_decision_id' in table:
+    fixed = 'selection' in table and table.selection.eq('fixed_confirmation').all()
+    if not fixed and 'strategy_decision_id' in table:
         changes=table.loc[table.strategy_decision_id.ne('historical_current')].sort_values('round_number').drop_duplicates('strategy_decision_id')
         for row in changes.itertuples():
             for ax in axes:ax.axvline(row.round_number,color=GRAY,ls=':',lw=.8)
@@ -104,13 +106,15 @@ def timeline_figure(table):
         if rr:
             label={'formal_frozen':'Formal frozen','reconstructed':'Reconstructed',
                    'migration_frozen_supplementary':'Supplementary frozen','current_proposal':'Proposal'}.get(provenance,provenance)
-            groups.append(f'{label}: '+', '.join('R'+str(r) for r in rr))
+            span = confirmation_span(rr) if fixed else ', '.join('R'+str(r) for r in rr)
+            groups.append(f'{label}: {span}')
     for ax in axes:
-        ax.set_xticks(rounds, ['R'+str(r) for r in rounds])
+        ax.set_xticks(rounds, [round_tick(r, fixed) for r in rounds])
         ax.set_xlim(min(rounds)-.5,max(rounds)+.5)
-        ax.set_xlabel('Campaign round' if ax is axes[-1] else '')
+        ax.set_xlabel('Campaign round' if ax is axes[-1] and not fixed else '')
         finish_axis(ax)
-    fig.suptitle('B  '+TITLES['B'],x=.10,ha='left',y=.98,fontsize=15)
+    title = 'Confirmation Rounds | error and coverage' if fixed else TITLES['B']
+    fig.suptitle('B  '+title,x=.10,ha='left',y=.98,fontsize=15)
     fig.text(.10,.944,' | '.join(groups),fontsize=8.5,color=GRAY)
     count=int(table.loc[table.series.eq('mechanical_measurement_count'),'value'].sum())
     fig.text(.10,.072,'MAE: mean absolute error. Bias: prediction minus observation. Coverage: fraction inside the stated interval.',fontsize=9)
@@ -136,8 +140,9 @@ def round_distribution(ax, frame, column, kind='summary', color=BLUE, fill=None)
             ax.scatter([i],[med],color='white',edgecolors=color,s=24,zorder=4)
         offsets=((np.arange(len(vals))%9)-4)*.033
         ax.scatter(i+offsets,vals,s=19,color=color,alpha=.75 if fill else .60,zorder=3)
-    ax.set_xticks(range(1,len(rounds)+1),['R'+str(int(r.removeprefix('ROUND_'))) for r in rounds])
-    ax.set_xlabel('Formal campaign round')
+    fixed = 'selection' in frame and frame.selection.eq('fixed_confirmation').all()
+    ax.set_xticks(range(1,len(rounds)+1),[round_tick(_round_number(r), fixed) for r in rounds])
+    ax.set_xlabel('' if fixed else 'Formal campaign round')
     if rounds: ax.set_xlim(.5,len(rounds)+.5)
     if not rounds:
         ax.text(.5,.5,'No eligible observations',transform=ax.transAxes,ha='center')
@@ -189,7 +194,9 @@ def trust_figure(table, metrics, mechanics_count=0):
         covered = (f"{row.interval_95_coverage:.1%} ({int(row.get('n_interval_covered', 0))}/{len(valid_width)})"
                    if len(valid_width) and pd.notna(row.interval_95_coverage) else 'unavailable')
         note=f"Formal point forecasts n={int(row.n_evaluated)} | MAE {row.mae:.1f} pp | bias {row.bias:+.1f} pp | R² {row.r2:.2f} | Next-batch 95% coverage {covered}"
-    fig.suptitle('C  '+TITLES['C'],x=.09,ha='left',y=.98,fontsize=15)
+    fixed = 'selection' in table and table.selection.eq('fixed_confirmation').all()
+    title = 'Confirmation Rounds | frozen predictions' if fixed else TITLES['C']
+    fig.suptitle('C  '+title,x=.09,ha='left',y=.98,fontsize=15)
     fig.text(.09,.93,note,fontsize=10)
     fig.text(.09,.065,'pp = percentage points. Interval widths are model-reported uncertainty, not observed errors.',fontsize=9,color=GRAY)
     fig.text(.09,.038,f'Critical-load observations: {mechanics_count}. '+('Mechanical surrogate cannot yet be evaluated.' if mechanics_count==0 else 'Mechanical diagnostics are outside these viability views.'),fontsize=9,color=GRAY)
@@ -284,7 +291,10 @@ def publication_figure(timeline, trust, metrics, feasible, *, full_mechanics=Fal
         header(left_head, tradeoff_title, handles=handles)
         finish_axis(left)
     viability = trust.loc[trust.panel.eq('viability_prediction')]
+    fixed = 'selection' in timeline and timeline.selection.eq('fixed_confirmation').all()
     parity_title = 'Full-mechanics viability forecasts' if full_mechanics else 'Formal prospective viability forecasts'
+    if fixed:
+        parity_title = 'Frozen viability forecasts'
     tolerance = VIABILITY_TOLERANCE_PP
     header(parity_head, parity_title, note=f'Shading marks ±{tolerance:g} percentage points')
     parity.scatter(viability.observed, viability.prediction, color=BLUE, alpha=.65, s=24)
@@ -300,9 +310,9 @@ def publication_figure(timeline, trust, metrics, feasible, *, full_mechanics=Fal
     viability_round = round_series(timeline, 'median_iqr', rounds)
     intact_round = round_series(timeline, 'intact_pass_proportion', rounds)
     progress.plot(rounds, viability_round.value, color=BLUE, marker='o', lw=1.5)
-    progress.set(xlabel='Campaign round', ylabel='Median viability (%)', ylim=(0, 100))
+    progress.set(xlabel='' if fixed else 'Campaign round', ylabel='Median viability (%)', ylim=(0, 100))
     labelled_rounds = np.linspace(rounds[0], rounds[-1], min(9, len(rounds)), dtype=int)
-    progress.set_xticks(labelled_rounds, [f'R{number}' for number in labelled_rounds])
+    progress.set_xticks(labelled_rounds, [round_tick(number, fixed) for number in labelled_rounds])
     rate_axis = progress.twinx()
     rate_axis.plot(rounds, intact_round.value, color=GREEN, marker='s', ls='--', lw=1.5)
     rate_axis.set(ylabel='Intact pass proportion', ylim=(0, 1.05))
@@ -310,7 +320,8 @@ def publication_figure(timeline, trust, metrics, feasible, *, full_mechanics=Fal
     rate_axis.grid(False)
     finish_axis(parity)
     finish_axis(progress)
-    fig.suptitle('E  Publication triptych | current evidence', x=.08, ha='left', y=.98, fontsize=15)
+    title = 'E  Confirmation Rounds | evaluation' if fixed else 'E  Publication triptych | current evidence'
+    fig.suptitle(title, x=.08, ha='left', y=.98, fontsize=15)
     formal = metrics.loc[metrics.scope.eq('pooled_formal') & metrics.endpoint.eq('viability_percent')]
     if len(formal):
         row = formal.iloc[0]
@@ -319,9 +330,12 @@ def publication_figure(timeline, trust, metrics, feasible, *, full_mechanics=Fal
         if len(parity_rounds):
             start, end = int(parity_rounds.min()), int(parity_rounds.max())
             span = f'Round {start}' if start == end else f'Rounds {start}–{end}'
+            if fixed:
+                span = confirmation_span(parity_rounds)
             scope = f'Frozen viability forecasts from {span}'
         fig.text(.08, .93, f'{scope} | n={int(row.n_evaluated)} | R² {row.r2:.2f} | MAE {row.mae:.1f} pp | bias {row.bias:+.1f} pp', fontsize=10)
-    fig.text(.08, .066, 'The dashed parity line marks exact predictions. The batch panel spans the campaign.', fontsize=9, color=GRAY)
+    scope_note = 'The batch panel covers the Confirmation Rounds only.' if fixed else 'The batch panel spans the campaign.'
+    fig.text(.08, .066, 'The dashed parity line marks exact predictions. ' + scope_note, fontsize=9, color=GRAY)
     fig.text(.08, .037, 'Outcome panel uses two labelled scales. Curve crossings do not have a scientific interpretation.', fontsize=9, color=GRAY)
     return fig
 
@@ -519,7 +533,7 @@ def _parity(ax,head,frame,title,unit,color):
     finish_axis(ax)
 
 
-def _round_trend(ax,frame,series,ylabel):
+def _round_trend(ax,frame,series,ylabel,confirmation):
     if frame.empty:
         ax.set_axis_off()
         ax.text(.5,.5,'No recoverable paired-round evidence',ha='center',transform=ax.transAxes,color=GRAY)
@@ -532,12 +546,13 @@ def _round_trend(ax,frame,series,ylabel):
             data=data.reindex(rounds)
             for column,color,marker,ls in series:
                 ax.plot(list(rounds),pd.to_numeric(data[column],errors='coerce'),color=color,marker=marker,ls=ls,lw=1.5)
-            ax.set_xticks(list(rounds),['R'+str(r) for r in rounds])
-    ax.set(xlabel='Campaign round',ylabel=ylabel)
+            ax.set_xticks(list(rounds),[round_tick(r, confirmation, compact=True) for r in rounds],
+                          rotation=45 if confirmation else 0)
+    ax.set(xlabel='Campaign rounds and Confirmation Rounds (CR)' if confirmation else 'Campaign round',ylabel=ylabel)
     finish_axis(ax)
 
 
-def diagnostic_figures(frames, paired_frames, metrics, r2_frame, context='Current evidence'):
+def diagnostic_figures(frames, paired_frames, metrics, r2_frame, context='Current evidence', *, confirmation=False):
     from sklearn.metrics import accuracy_score, brier_score_loss
     v='viability_percent';m='critical_axial_load_N_per_needle';g='intact_patch_formation_pass'
     empty=pd.DataFrame()
@@ -557,14 +572,15 @@ def diagnostic_figures(frames, paired_frames, metrics, r2_frame, context='Curren
     a[2].set(xlim=(-.03,1.03),ylim=(-.3,1.3),xlabel='Cross-validated pass probability')
     a[2].set_yticks([0,1],['Fail ×','Pass ○']);finish_axis(a[2])
     header(h[3],'Cumulative paired-cohort CV R²',handles=[line_handle('Viability',BLUE,'o'),line_handle('Mechanics',RED,'s','--')])
-    _round_trend(a[3],r2_frame,[('viability_r2',BLUE,'o','-'),('load_r2',RED,'s','--')],'R² from grouped CV')
-    fig.text(.09,.055,'Parity and classifier panels use all data for each endpoint. The trend uses only paired viability and load measurements.',fontsize=9,color=GRAY)
+    _round_trend(a[3],r2_frame,[('viability_r2',BLUE,'o','-'),('load_r2',RED,'s','--')],'R² from grouped CV',confirmation)
+    footer_y = .025 if confirmation else .055
+    fig.text(.09,footer_y,'Parity and classifier panels use all data for each endpoint. The trend uses only paired viability and load measurements.',fontsize=9,color=GRAY)
     fig2,h,a=_diagnostic_axes('Diagnostics 2  Paired-objective evaluation',context+' | Paired measurements; retrospective comparison reference')
     _parity(a[0],h[0],paired_frames.get(v,empty),'Paired-cohort viability CV','viability (%)',BLUE)
     _parity(a[1],h[1],paired_frames.get(m,empty),'Paired-cohort mechanics CV','load (N/needle)',RED)
     header(h[2],'Normalized hypervolume',note='Higher is better | normalized to final observed frontier')
-    _round_trend(a[2],metrics,[('normalized_hypervolume',GREEN,'o','-')],'Normalized hypervolume')
+    _round_trend(a[2],metrics,[('normalized_hypervolume',GREEN,'o','-')],'Normalized hypervolume',confirmation)
     header(h[3],'Inverted generational distance (IGD)',note='Lower is better | distance to final observed frontier')
-    _round_trend(a[3],metrics,[('igd',PINK_EDGE,'s','--')],'IGD in normalized objective space')
-    fig2.text(.09,.055,'Reference uses the final observed data in this report, not a known optimum or a proposal-time benchmark.',fontsize=9,color=GRAY)
+    _round_trend(a[3],metrics,[('igd',PINK_EDGE,'s','--')],'IGD in normalized objective space',confirmation)
+    fig2.text(.09,footer_y,'Reference uses the final observed data in this report, not a known optimum or a proposal-time benchmark.',fontsize=9,color=GRAY)
     return fig,fig2

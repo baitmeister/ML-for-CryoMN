@@ -2,6 +2,10 @@
 
 Machine learning pipeline for optimizing cryoprotective formulations for cryomicroneedle (CryoMN) technology.
 
+**Round 22 closed multi-objective optimization.** The two subsequent rounds
+evaluate fixed recipes and forecasts. Use the [Confirmation Rounds guide and worksheets](docs/Confirmation%20Rounds/README.md)
+and `run_confirmation.py`. Keep their results separate from the Round 1–22 campaign.
+
 Reference artifacts use stage-tagged iteration directories such as
 `iteration_10_prior_mean`.
 
@@ -42,7 +46,8 @@ Project workflow with planning and implementation phases under human oversight:
 | Lane | Use when | Main entry point |
 |------|----------|------------------|
 | Legacy viability-only | Reproduce the manuscript viability pipeline and its BO outputs. | `src/01_data_parsing` through `src/07_next_formulations` |
-| V2 multi-objective | Run the viability + CryoMN mechanical robustness loop. | `src/08_multi_objective` |
+| V2 optimization | Reproduce the completed campaign through Round 22. | [Workflow](src/08_multi_objective/README.md) |
+| Confirmation Rounds | Validate measurements, ingest results and generate diagnostic plots for Confirmation Rounds 1 and 2. | [Workflow guide](docs/Confirmation%20Rounds/README.md) |
 
 Detailed v2 workflow documentation lives in
 `src/08_multi_objective/README.md`, with one
@@ -53,6 +58,9 @@ proposed serum-free BM-MSC and AD-MSC pilot that builds on the existing model
 and wet-lab evidence.
 
 ## Quick Start: V2 Multi-Objective Loop
+
+The following commands describe the historical optimization loop. For work
+after Round 22, use the [Confirmation Rounds commands](docs/Confirmation%20Rounds/README.md#terminal-commands).
 
 ```bash
 # 1. Build the v2 database from legacy viability evidence

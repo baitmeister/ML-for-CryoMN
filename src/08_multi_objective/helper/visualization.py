@@ -192,10 +192,10 @@ def _write_best_performers_summary(
     registry: IngredientRegistry,
     artifact_prefix: str = "",
     candidate_heading: str = "Current leading next-round candidates:",
+    show_all_candidates: bool = False,
 ) -> Path:
     observed = _observed_endpoint_frame(formulations, observations)
     candidate_summary = _aggregate_completed_candidates(candidates)
-    show_all_candidates = "completed-round" in candidate_heading
     top_candidates = _top_candidate_frame(candidate_summary)
     if not show_all_candidates:
         top_candidates = top_candidates.head(5)
@@ -569,20 +569,24 @@ def generate_proposal_artifacts(candidates: pd.DataFrame, proposal_dir: str | Pa
 
 
 def generate_completed_round_artifacts(formulations, observations, completed_candidates,
-                                       reports_dir, batch_id) -> list[Path]:
+                                       reports_dir, batch_id, *, confirmation=False) -> list[Path]:
+    from .round_labels import confirmation_span
+    title = confirmation_span([batch_id]) if confirmation else batch_id
     reports_dir=Path(reports_dir);plots_dir=reports_dir/'plots';tables_dir=reports_dir/'tables'
     reports_dir.mkdir(parents=True,exist_ok=True);tables_dir.mkdir(parents=True,exist_ok=True)
     registry=load_registry();frames=_build_model_evaluation_frames(formulations,observations,registry)
     generated=[p for p in [
         _write_best_performers_summary(formulations,observations,completed_candidates,reports_dir,registry,
-                                      candidate_heading=f"{batch_id} completed-round candidates:"),
+                                      candidate_heading=f"{title} candidates:" if confirmation else f"{batch_id} completed-round candidates:",
+                                      show_all_candidates=True),
         _write_model_evaluation_table(frames,tables_dir)] if p is not None]
-    generated+=write_pareto(formulations,observations,pd.DataFrame(),plots_dir,context=f'State after {batch_id}')
+    generated+=write_pareto(formulations,observations,pd.DataFrame(),plots_dir,context=f'State after {title}')
     generated+=write_mechanical(observations,completed_candidates,plots_dir,batch_id=batch_id,
-                                context=f'State after {batch_id}')
-    generated+=write_diagnostics(prepare_diagnostics(formulations,observations,frames),plots_dir,context=f'State after {batch_id}')
+                                context=f'State after {title}')
+    generated+=write_diagnostics(prepare_diagnostics(formulations,observations,frames),plots_dir,
+                                 context=f'State after {title}', confirmation=confirmation)
     generated.append(_write_visualization_summary(formulations,observations,completed_candidates,generated,
-                     reports_dir,review_label=f'state_after_ingest_{batch_id}',base_name='report_summary'))
+                     reports_dir,review_label=title if confirmation else f'state_after_ingest_{batch_id}',base_name='report_summary'))
     return generated
 
 

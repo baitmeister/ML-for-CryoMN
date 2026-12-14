@@ -1,0 +1,35 @@
+{
+  "selection": "fixed_confirmation",
+  "active_phase": "mechanics_enabled",
+  "training_cutoff": "ROUND_022",
+  "decision_id": "group11-control-informed-user-v1",
+  "viability_strategy": "control",
+  "mechanical_endpoint": {
+    "definition_id": "terminal_force_08mm_after_1N_v1",
+    "detector_version": "terminal_force_v1",
+    "protocol_id": "whole_patch_1N_08mm_v1",
+    "supplementary_only": false,
+    "displacement_limit_mm": 0.8,
+    "trigger_force_N": 1.0,
+    "trigger_minimum_samples": 5,
+    "trigger_duration_s": 0.1,
+    "force_unit": "N",
+    "displacement_unit": "mm",
+    "time_unit": "s",
+    "force_sign": 1,
+    "baseline": "instrument_export_no_additional_subtraction",
+    "smoothing": "none",
+    "test_mode": "array",
+    "max_sample_gap_s": 0.0375,
+    "displacement_reversal_tolerance_mm": 0.0001,
+    "nominal_needle_height_mm": 1.6
+  },
+  "baseline": {
+    "observations.csv": "e205d7de9d92c9dd1c4a52675198d422af5295abe3beca136d1275d9253a0099",
+    "formulations.csv": "5bf7058f101226dd9adccc69effb02e0dd3cf39732a737cc483f6a5bf0bd1821"
+  },
+  "hashes": {
+    "panel.csv": "25771d436441c535d939f126e52eef53c2a3dbf312c706ee613983c2cef8fc1c",
+    "pairs.csv": "a220c3d2edc84eb434fbba4f6adaa9868c015e00c0421f7bccbece90dcefeab1"
+  }
+}

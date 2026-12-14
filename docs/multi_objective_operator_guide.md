@@ -2,12 +2,21 @@
 
 This runbook covers `src/08_multi_objective`.
 
-## Operating Model
+## Confirmation Rounds
+
+The optimization campaign is complete. Confirmation Rounds 1 and 2 collect
+diagnostic and evaluation evidence on fixed recipes. Use the
+[Confirmation Rounds worksheets and commands](Confirmation%20Rounds/README.md)
+with [`run_confirmation.py`](../src/08_multi_objective/03_run_round/run_confirmation.py).
+The Confirmation Rounds archive lives in `results/confirmation_v2/`. Its pooled
+scores cover only Confirmation Rounds 1 and 2.
+
+## Historical optimization workflow through Round 22
 
 - `data/processed_v2/formulations.csv` stores canonical formulations.
 - `data/processed_v2/observations.csv` stores endpoint evidence.
 - Stage 02 selects a 12-row slate and freezes its pre-bench proposal.
-- The operator edits only the worksheet under `next_round/`.
+- For optimization rounds the operator edited the worksheet under `next_round/`.
 - Stage 03 validates, ingests, archives, reports and invokes Stage 02 for the
   following slate.
 
@@ -119,7 +128,7 @@ reviewed Group 10 settings/protocol are complete, activation is fixed at Group
 Edit:
 
 ```text
-results/multi_objective_v2/next_round/next_round_candidates.csv --finalize
+results/multi_objective_v2/next_round/next_round_candidates.csv
 ```
 
 Fill as applicable:
@@ -271,7 +280,7 @@ python3 src/08_multi_objective/04_report_campaign/report_campaign.py \
 - `proposal/proposal.csv` is the immutable pre-bench slate.
 - `completed/completed.csv` is the exact ingested worksheet.
 - `reports/` contains outputs derived from the database.
-- `next_round/next_round_candidates.csv` is the only result-entry file.
+- `next_round/next_round_candidates.csv` was the optimization result-entry file through Round 22.
 - `total_candidate_pool.csv` is an audit pool and must not receive results.
 
 The four-phase gates and ordinary mechanical scoring are defined in the

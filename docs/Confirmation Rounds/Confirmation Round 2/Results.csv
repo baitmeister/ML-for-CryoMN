@@ -1,0 +1,13 @@
+﻿round,slot,recipe,mL,file_order_1,file_order_2,viability_1_pct,viability_2_pct,viability_3_pct,viability_4_pct,intact_pass,instron_file_1,needles_1,instron_file_2,needles_2,cell_batch_id,preparation_id,missing_reason,notes,formulation_id
+2,1,DMSO 2.5% v/v + sucrose 100,3,1,7,,,,,,,100,,100,,,,,reference_b5a5b7b1176f
+2,2,glycerol 831.40 + HSA 3.931%,3,2,8,,,,,,,100,,100,,,,,v2_bc67459a3a77
+2,3,glucose 115.20 + creatine 27.26,3,3,9,,,,,,,100,,100,,,,,v2_9c1d4469053a
+2,4,ectoin 123.13 + EG 782.46 + FBS 8.955%,3,4,10,,,,,,,100,,100,,,,,v2_0fcc1f381661
+2,5,ectoin 146.96 + EG 1129.47 + HSA 2.751%,3,5,11,,,,,,,100,,100,,,,,v2_d761a257b9cf
+2,6,glycerol 295.33 + glucose 165.51 + creatine 19.36,3,6,12,,,,,,,100,,100,,,,,v2_e25da9b67825
+2,7,glycerol 490.01 + acetamide 176.61,1,,,,,,,,,,,,,,,,v2_73a98ba6a931
+2,8,glycerol 264.62 + glucose 115.42 + creatine 15.26,1,,,,,,,,,,,,,,,,v2_ef1651db5234
+2,9,ectoin 408.59 + EG 444.59,1,,,,,,,,,,,,,,,,v2_958a475d561d
+2,10,PG 818.87 + raffinose 300.00,1,,,,,,,,,,,,,,,,v2_e76190d61298
+2,11,glycerol 559.48,1,,,,,,,,,,,,,,,,v2_1141dd31cacb
+2,12,glycerol 475.95 + raffinose 43.69,1,,,,,,,,,,,,,,,,v2_a9b18c305205

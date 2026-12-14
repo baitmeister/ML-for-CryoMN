@@ -1,0 +1,101 @@
+CryoMN v2 Best Performers
+=========================
+
+Database snapshot:
+- Formulations tracked: 517
+- Observation rows: 2109
+- Candidate formulations shown: 12
+
+Best observed viability performers:
+- scope: feasible wetlab_feedback campaign formulations only
+- #1 v2_d761a257b9cf | viability 79.3% | source instron_5942_terminal_v1, wetlab_feedback
+  formulation: 147mM ectoin + 1.13M ethylene glycol + 2.75% HSA
+- #2 v2_e7227d9a236d | viability 78.1% | source instron_5942_terminal_v1, wetlab_feedback
+  formulation: 156mM ectoin + 974mM ethylene glycol + 8.45% FBS
+- #3 v2_589019ff3e5a | viability 77.0% | source instron_5942_terminal_v1, wetlab_feedback
+  formulation: 211mM ectoin + 1.65M ethylene glycol + 2.96% HSA
+- #4 v2_3ef7e225c05b | viability 76.0% | source wetlab_feedback
+  formulation: 131mM ectoin + 1.09M ethylene glycol + 3.21% HSA
+- #5 v2_8dfb99b085e6 | viability 74.5% | source wetlab_feedback
+  formulation: 263mM ectoin + 1.9M ethylene glycol + 3.89% FBS + 0.744% HSA
+
+Historical literature-reference viability leaders:
+- #1 legacy_lit_38 | viability 100.0%
+  formulation: 1.13M DMSO
+- #2 legacy_lit_37 | viability 100.0%
+  formulation: 986mM DMSO
+- #3 legacy_lit_306 | viability 99.0%
+  formulation: 0.5mM trehalose
+- #4 legacy_lit_309 | viability 99.0%
+  formulation: 1.41M DMSO + 0.5mM trehalose
+- #5 legacy_lit_1 | viability 96.0%
+  formulation: 1.41M DMSO + 70.3mM ectoin + 300mM ethylene glycol + 1mM taurine
+
+Best observed mechanical performers:
+- scope: feasible wetlab_feedback campaign formulations only
+- #1 v2_e25da9b67825 | critical load 1.359 N/needle | viability 41.7%
+  formulation: 295mM glycerol + 166mM glucose + 19.4mM creatine
+- #2 v2_ef1651db5234 | critical load 1.341 N/needle | viability 46.4%
+  formulation: 265mM glycerol + 115mM glucose + 15.3mM creatine
+- #3 v2_5983eb9be098 | critical load 1.338 N/needle | viability 30.3%
+  formulation: 273mM glycerol + 95.9mM glucose + 24.2mM creatine
+- #4 v2_9c1d4469053a | critical load 1.110 N/needle | viability 24.5%
+  formulation: 115mM glucose + 27.3mM creatine
+- #5 v2_52f84cd72089 | critical load 1.034 N/needle | viability 16.7%
+  formulation: 158mM glycerol + 171mM glucose + 13.4mM creatine
+
+Balanced multi-objective leaders:
+- scope: feasible wetlab_feedback campaign formulations only
+- #1 v2_d761a257b9cf | viability 79.3% | critical load 0.324 N/needle
+  formulation: 147mM ectoin + 1.13M ethylene glycol + 2.75% HSA
+- #2 v2_7621db76c38a | viability 74.5% | critical load 0.456 N/needle
+  formulation: 98.6mM ectoin + 1.28M ethylene glycol + 3.62% HSA
+- #3 v2_12171dbe9aaa | viability 73.6% | critical load 0.500 N/needle
+  formulation: 91.2mM ectoin + 637mM ethylene glycol + 8.04% FBS
+- #4 v2_0fcc1f381661 | viability 71.3% | critical load 0.580 N/needle
+  formulation: 123mM ectoin + 782mM ethylene glycol + 8.95% FBS
+- #5 v2_73a98ba6a931 | viability 58.9% | critical load 0.824 N/needle
+  formulation: 490mM glycerol + 177mM acetamide
+
+Retest-priority recommendations:
+- v2_a9b18c305205 | predicted viability 43.3% | intact probability 0.95
+  note: retest_priority: reason=cross_batch_disagreement; feedback_batches=2; batch_range=46.7; latest_batch_n=4; latest_batch_sd=1.4; neighbor_residual=22.4; viability_std_diagnostic=6.6; cumulative_intact_failures=0; completed_automatic_retests=0/1
+  formulation: 476mM glycerol + 43.7mM raffinose
+
+ROUND_022 completed-round candidates:
+- #1 reference_b5a5b7b1176f | viability unknown | intact probability 1.00 | mechanical test False
+  completed result: viability 51.83% (sample SD 4.67, n=4); intact pass
+  formulation: 352mM DMSO + 100mM sucrose
+- #2 v2_f3bcb989040c | predicted viability 59.3% | intact probability 0.90 | mechanical test True
+  completed result: viability 61.06% (sample SD 3.30, n=4); intact pass
+  formulation: 173mM ectoin + 830mM ethylene glycol + 5.21% FBS
+- #3 v2_a9b18c305205 | predicted viability 43.3% | intact probability 0.95 | mechanical test False
+  completed result: viability 47.51% (sample SD 4.42, n=4); intact pass
+  formulation: 476mM glycerol + 43.7mM raffinose
+- #4 v2_4400b7fdd84a | predicted viability 37.4% | intact probability 0.98 | mechanical test True
+  completed result: viability 31.06% (sample SD 6.59, n=4); intact pass
+  formulation: 175mM glycerol + 208mM glucose + 22.2mM creatine
+- #5 v2_9c1d4469053a | predicted viability 37.4% | intact probability 1.00 | mechanical test True
+  completed result: viability 24.49% (sample SD 2.68, n=4); intact pass
+  formulation: 115mM glucose + 27.3mM creatine
+- #6 v2_15da3d930247 | predicted viability 37.9% | intact probability 0.99 | mechanical test True
+  completed result: viability 20.26% (sample SD 0.54, n=4); intact pass
+  formulation: 191mM glucose + 25.1mM creatine
+- #7 v2_bc67459a3a77 | predicted viability 49.1% | intact probability 0.68 | mechanical test False
+  completed result: viability 54.82% (sample SD 3.43, n=4); intact pass
+  formulation: 831mM glycerol + 3.93% HSA
+- #8 v2_1aa0843ff046 | predicted viability 53.5% | intact probability 0.12 | mechanical test False
+  completed result: viability 69.87% (sample SD 4.10, n=4); intact fail
+  formulation: 206mM ectoin + 1.82M ethylene glycol + 8.3% HSA
+- #9 v2_482300cc2418 | predicted viability 43.1% | intact probability 0.75 | mechanical test False
+  completed result: viability 47.31% (sample SD 2.80, n=4); intact pass
+  formulation: 695mM glycerol + 5.5% HSA
+- #10 v2_8dfb99b085e6 | predicted viability 70.1% | intact probability 0.22 | mechanical test False
+  completed result: viability 74.50% (sample SD 2.24, n=4); intact fail
+  formulation: 263mM ectoin + 1.9M ethylene glycol + 3.89% FBS + 0.744% HSA
+- #11 v2_d8199987cdb4 | predicted viability 41.4% | intact probability 0.99 | mechanical test False
+  completed result: viability 35.89% (sample SD 6.19, n=4); intact pass
+  formulation: 476mM glycerol + 287mM acetamide
+- #12 v2_fb67d1bcd523 | predicted viability 32.5% | intact probability 0.78 | mechanical test False
+  completed result: viability 14.54% (sample SD 1.91, n=4); intact pass
+  formulation: 221mM glucose + 22.2mM creatine + 1% methylcellulose

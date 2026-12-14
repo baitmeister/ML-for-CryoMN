@@ -1,0 +1,14 @@
+{
+  "style_version": "selected_v1",
+  "context": "State after ROUND_022; terminal_force_08mm_after_1N_v1",
+  "format": "transparent PNG",
+  "dpi": 300,
+  "source_sha256": "15acbe93018a2c21efe0006d561f3db16edf1f2cbf334bfee9f7f3162193cfb3",
+  "sources": [
+    {
+      "path": "/Users/doggonebastard/Antigravity/ML for CryoMN/data/raw/instron/ROUND_022/Group22_10.csv",
+      "sha256": "a6b19931b5418828047e91c63db5a7c579ae52b5d356ecd608794eaed22263f4"
+    }
+  ],
+  "synthetic_data": false
+}

@@ -1,0 +1,25 @@
+confirmation_round,slot,label,formulation_id,source_group,source_slot
+1,1,Reference,reference_b5a5b7b1176f,22,1
+1,2,Frontier C,v2_73a98ba6a931,13,5
+1,3,Frontier E,v2_ef1651db5234,13,4
+1,4,Frontier A,v2_12171dbe9aaa,19,2
+1,5,PG / Raff.,v2_e76190d61298,19,7
+1,6,Glycerol,v2_1141dd31cacb,14,7
+1,7,Frontier D,v2_f41acb9cf9bf,12,8
+1,8,EG / FBS,v2_0fdef56ce70f,20,12
+1,9,Frontier B,v2_0fcc1f381661,15,6
+1,10,Ect/EG/HSA,v2_d761a257b9cf,15,5
+1,11,Glc / Cr,v2_9c1d4469053a,22,5
+1,12,Gly / Raff.,v2_a9b18c305205,22,3
+2,1,Reference,reference_b5a5b7b1176f,22,1
+2,2,Gly / HSA,v2_bc67459a3a77,22,7
+2,3,Glc / Cr,v2_9c1d4469053a,22,5
+2,4,Frontier B,v2_0fcc1f381661,15,6
+2,5,Ect/EG/HSA,v2_d761a257b9cf,15,5
+2,6,Frontier F,v2_e25da9b67825,12,7
+2,7,Frontier C,v2_73a98ba6a931,13,5
+2,8,Frontier E,v2_ef1651db5234,13,4
+2,9,Ectoin / EG,v2_958a475d561d,9,5
+2,10,PG / Raff.,v2_e76190d61298,19,7
+2,11,Glycerol,v2_1141dd31cacb,14,7
+2,12,Gly / Raff.,v2_a9b18c305205,22,3

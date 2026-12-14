@@ -1,0 +1,5 @@
+role,confirmation_round,first_slot,second_slot,first_recipe,second_recipe,historical_batch,prior_first_minus_second_viability_pp,prior_first_minus_second_force_N_per_needle,new_difference_pp,new_difference_N_per_needle,direction_result,missing_reason
+Primary,1,2,3,glycerol 490.01 + acetamide 176.61,glycerol 264.62 + glucose 115.42 + creatine 15.26,ROUND_013,12.4625,-0.517727,,,,
+Primary,2,2,3,glycerol 831.40 + HSA 3.931%,glucose 115.20 + creatine 27.26,ROUND_022,30.3275,-0.713555,,,,
+Secondary,1,4,5,ectoin 91.20 + EG 637.38 + FBS 8.041%,PG 818.87 + raffinose 300.00,ROUND_019,30.24,0.082805,,,,
+Secondary,2,4,5,ectoin 123.13 + EG 782.46 + FBS 8.955%,ectoin 146.96 + EG 1129.47 + HSA 2.751%,ROUND_015,-7.9725,0.255131,,,,

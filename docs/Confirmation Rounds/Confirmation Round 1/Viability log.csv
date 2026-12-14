@@ -1,0 +1,13 @@
+viability_date,mechanics_date,round,order,recipe,group_label,specimen,formulation_id,cell_batch,preparation_id,intact_pass_fail,intact_tips,total_tips,image1_pct,image2_pct,image3_pct,image4_pct,source_file,deviation_or_missing_reason,label
+2026-12-15,2026-12-16,Confirmation Round 1,1,1,1,CR1-01-V,reference_b5a5b7b1176f,,,,,,,,,,,,Reference
+2026-12-15,2026-12-16,Confirmation Round 1,2,2,2,CR1-02-V,v2_73a98ba6a931,,,,,,,,,,,,Frontier C
+2026-12-15,2026-12-16,Confirmation Round 1,3,3,3,CR1-03-V,v2_ef1651db5234,,,,,,,,,,,,Frontier E
+2026-12-15,2026-12-16,Confirmation Round 1,4,4,4,CR1-04-V,v2_12171dbe9aaa,,,,,,,,,,,,Frontier A
+2026-12-15,2026-12-16,Confirmation Round 1,5,5,5,CR1-05-V,v2_e76190d61298,,,,,,,,,,,,PG / Raff.
+2026-12-15,2026-12-16,Confirmation Round 1,6,6,6,CR1-06-V,v2_1141dd31cacb,,,,,,,,,,,,Glycerol
+2026-12-15,,Confirmation Round 1,7,7,7,CR1-07-V,v2_f41acb9cf9bf,,,,,,,,,,,,Frontier D
+2026-12-15,,Confirmation Round 1,8,8,8,CR1-08-V,v2_0fdef56ce70f,,,,,,,,,,,,EG / FBS
+2026-12-15,,Confirmation Round 1,9,9,9,CR1-09-V,v2_0fcc1f381661,,,,,,,,,,,,Frontier B
+2026-12-15,,Confirmation Round 1,10,10,10,CR1-10-V,v2_d761a257b9cf,,,,,,,,,,,,Ect/EG/HSA
+2026-12-15,,Confirmation Round 1,11,11,11,CR1-11-V,v2_9c1d4469053a,,,,,,,,,,,,Glc / Cr
+2026-12-15,,Confirmation Round 1,12,12,12,CR1-12-V,v2_a9b18c305205,,,,,,,,,,,,Gly / Raff.

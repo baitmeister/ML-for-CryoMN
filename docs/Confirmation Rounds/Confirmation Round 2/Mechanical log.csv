@@ -1,0 +1,13 @@
+viability_date,mechanics_date,round,order,planned_file,recipe,replicate,specimen,formulation_id,cell_batch,preparation_id,intact_pass_fail,intact_tips,total_tips,actual_file,loaded_needles,trace_status,terminal_N_total,terminal_N_per_loaded_needle,deviation_or_missing_reason
+2026-12-17,2026-12-18,Confirmation Round 2,1,Confirmation_Round_2_1.csv,1,1,CR2-01-M1,reference_b5a5b7b1176f,,,,,,,100,,,,
+2026-12-17,2026-12-18,Confirmation Round 2,2,Confirmation_Round_2_2.csv,2,1,CR2-02-M1,v2_bc67459a3a77,,,,,,,100,,,,
+2026-12-17,2026-12-18,Confirmation Round 2,3,Confirmation_Round_2_3.csv,3,1,CR2-03-M1,v2_9c1d4469053a,,,,,,,100,,,,
+2026-12-17,2026-12-18,Confirmation Round 2,4,Confirmation_Round_2_4.csv,4,1,CR2-04-M1,v2_0fcc1f381661,,,,,,,100,,,,
+2026-12-17,2026-12-18,Confirmation Round 2,5,Confirmation_Round_2_5.csv,5,1,CR2-05-M1,v2_d761a257b9cf,,,,,,,100,,,,
+2026-12-17,2026-12-18,Confirmation Round 2,6,Confirmation_Round_2_6.csv,6,1,CR2-06-M1,v2_e25da9b67825,,,,,,,100,,,,
+2026-12-17,2026-12-18,Confirmation Round 2,7,Confirmation_Round_2_7.csv,1,2,CR2-01-M2,reference_b5a5b7b1176f,,,,,,,100,,,,
+2026-12-17,2026-12-18,Confirmation Round 2,8,Confirmation_Round_2_8.csv,2,2,CR2-02-M2,v2_bc67459a3a77,,,,,,,100,,,,
+2026-12-17,2026-12-18,Confirmation Round 2,9,Confirmation_Round_2_9.csv,3,2,CR2-03-M2,v2_9c1d4469053a,,,,,,,100,,,,
+2026-12-17,2026-12-18,Confirmation Round 2,10,Confirmation_Round_2_10.csv,4,2,CR2-04-M2,v2_0fcc1f381661,,,,,,,100,,,,
+2026-12-17,2026-12-18,Confirmation Round 2,11,Confirmation_Round_2_11.csv,5,2,CR2-05-M2,v2_d761a257b9cf,,,,,,,100,,,,
+2026-12-17,2026-12-18,Confirmation Round 2,12,Confirmation_Round_2_12.csv,6,2,CR2-06-M2,v2_e25da9b67825,,,,,,,100,,,,

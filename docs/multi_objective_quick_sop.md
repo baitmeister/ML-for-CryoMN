@@ -1,11 +1,18 @@
 # Multi-Objective Quick SOP
 
-## Enter Results
+## Confirmation Rounds
+
+Round 22 was the last optimization round. Enter measurements in the matching
+`Results.csv` worksheet and follow the [Confirmation Rounds commands](Confirmation%20Rounds/README.md#terminal-commands)
+for [`run_confirmation.py`](../src/08_multi_objective/03_run_round/run_confirmation.py).
+Both panels are fixed. Skip candidate selection and keep `next_round/` unchanged.
+
+## Historical optimization workflow through Round 22
 
 Edit only:
 
 ```text
-results/multi_objective_v2/next_round/next_round_candidates.csv --finalize
+results/multi_objective_v2/next_round/next_round_candidates.csv
 ```
 
 Fill the applicable fields:

@@ -1,5 +1,24 @@
 # Stage 03: Run Round
 
+## Confirmation Rounds
+
+Round 22 closed the optimization campaign. Use [`run_confirmation.py`](run_confirmation.py)
+for both Confirmation Rounds. It checks the fixed selections and the Round 22
+snapshot, expands the 12 worksheet rows into individual measurements, and
+uses the existing v2 ingestion and reporting helpers. It writes only to
+`results/confirmation_v2/` during finalization and never calls the selector.
+
+From the repository root, validate the appropriate worksheet before finalizing.
+
+```sh
+python3 src/08_multi_objective/03_run_round/run_confirmation.py 1 "docs/Confirmation Rounds/Confirmation Round 1/Results.csv" --validate-only
+python3 src/08_multi_objective/03_run_round/run_confirmation.py 2 "docs/Confirmation Rounds/Confirmation Round 2/Results.csv" --validate-only
+```
+
+See the [Confirmation Rounds guide](../../../docs/Confirmation%20Rounds/README.md)
+for finalization and report regeneration. The `run_round.py` instructions below
+describe the historical optimization loop.
+
 ## Purpose
 
 Stage 03 validates the filled worksheet against the frozen proposal, enforces

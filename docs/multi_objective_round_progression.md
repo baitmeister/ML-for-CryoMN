@@ -1,10 +1,16 @@
 # Multi-objective campaign: round progression and method register
 
+**Round 22 completed normal optimization.** The subsequent
+[Confirmation Rounds](Confirmation%20Rounds/README.md) use two fixed panels
+for diagnostics and evaluation with forecasts frozen through Round 22.
+They are stored separately from the optimization archive. The historical
+register below describes the methods through the start of full mechanics.
+
 This register separates three decisions: **which GP supplies predictions**, **how candidate recipes are searched**, and **how the experimental slate is allocated**. A mechanics phase controls evidence requirements and allocation; it does not select a GP or activate continuous search.
 
 ## Evidence scope
 
-Current campaign state after the 2026-10-12 Round 12 ingestion: 427 formulations and 1,153 observation rows through `ROUND_012`, with a frozen `ROUND_013` proposal and its editable next-round worksheet. Round 12 added 48 viability readings, 12 intact-patch outcomes (11 pass, one fail), and eight mechanical replicates across four formulations. The ingestion has no unresolved outcomes or mechanical execution violations. The 17 paired formulation–batch observations across 17 formulations and four batches satisfy the full mechanics gate, so Round 13 uses `mechanics_enabled` with the existing approved control-informed GP and finite-pool qLogNEHVI decision. See the [completed Round 12 worksheet](../results/multi_objective_v2/rounds/ROUND_012/completed/completed.csv) and [Round 13 selection metadata](../results/multi_objective_v2/rounds/ROUND_013/proposal/selection_metadata.json).
+The historical snapshot after the 2026-10-12 Round 12 ingestion contained 427 formulations and 1,153 observation rows through `ROUND_012`, with a frozen `ROUND_013` proposal and its editable next-round worksheet. Round 12 added 48 viability readings, 12 intact-patch outcomes (11 pass, one fail), and eight mechanical replicates across four formulations. The ingestion has no unresolved outcomes or mechanical execution violations. The 17 paired formulation–batch observations across 17 formulations and four batches satisfy the full mechanics gate, so Round 13 uses `mechanics_enabled` with the existing approved control-informed GP and finite-pool qLogNEHVI decision. See the [completed Round 12 worksheet](../results/multi_objective_v2/rounds/ROUND_012/completed/completed.csv) and [Round 13 selection metadata](../results/multi_objective_v2/rounds/ROUND_013/proposal/selection_metadata.json).
 
 The campaign baseline is commit `0a0a7328b7d0248bd29e769ebeda3739a8295f02`: observations through `ROUND_011`, a prepared `ROUND_012` worksheet, 419 formulations and 1,061 observation rows. Frozen proposal metadata covers Rounds 2–12. Round 1 has reconstructed evaluation provenance and no frozen selection-metadata file in this baseline. Round 2 is a migration-frozen supplementary evaluation cohort; the formal prospective cohort starts at Round 3. The baseline excludes Round 12 ingestion outputs and a Round 13 proposal.
 

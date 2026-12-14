@@ -1,0 +1,13 @@
+{
+  "evaluated_at": "2026-12-14T07:48:02.991915+00:00",
+  "frozen_manifest_sha256": "f6b4ab7dceeab5eae0b36b54c40e1c95ae2fa0aba260d7ec3d03b28666b30b55",
+  "hashes": {
+    "offsets.csv": "2943527e2feebd0f2d10f1f7e2e5fddb3f7a646e89bb34fc693d407e12063264",
+    "predictions.csv": "e3243afeace31ce4db43d20e3eb22e617d14ff9282c0f6c370e73e5862525a12"
+  },
+  "inputs": {
+    "frozen_manifest_sha256": "f6b4ab7dceeab5eae0b36b54c40e1c95ae2fa0aba260d7ec3d03b28666b30b55",
+    "target_observations_sha256": "8d0d0db989ea57e9ae35b14d5f059b64b0f9963cafef0af6c32c968187084332"
+  },
+  "stage": "evaluation"
+}

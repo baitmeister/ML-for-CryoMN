@@ -1,0 +1,3 @@
+# Preserve PDF structure and the original spreadsheet line endings.
+*.pdf binary
+*.csv -text whitespace=cr-at-eol

@@ -56,6 +56,7 @@ from .evaluation_metrics import (
 )
 
 from .plot_reporting import read_strategy_decisions, round_span, write_prospective
+from .round_labels import confirmation_span, is_confirmation
 from .forecast_diagnostics import VIABILITY, round_interval_scores, write_full_mechanics_diagnostics
 from .terminal_force import MODEL_FIELD
 from .viability_intervals import upgrade_legacy_table
@@ -145,12 +146,15 @@ def _summary_text(
     strategy_decisions: Mapping,
 ) -> str:
     formal_start = int(evaluation_config.get("formal_start_round", 3))
+    fixed = is_confirmation(strategy_decisions)
+    title = "Confirmation Rounds | Prospective Evaluation" if fixed else "CryoMN v2 Prospective Evaluation"
+    start = confirmation_span([formal_start]) if fixed else f"ROUND_{formal_start:03d}"
     lines = [
-        "CryoMN v2 Prospective Evaluation",
-        "=" * 33,
+        title,
+        "=" * len(title),
         "",
         f"Policy version: {evaluation_config.get('policy_version', 'prospective_evaluation_v2')}",
-        f"Formal prospective cohort starts: ROUND_{formal_start:03d}",
+        f"Formal prospective cohort starts: {start}",
         "Point forecasts come from the original proposals. Primary viability intervals describe the next biological batch.",
         "Reporting correction (4 December 2026): earlier evaluations used the proposal scoring SD for observed viability coverage.",
         "A missing verified pre-batch interval is excluded from coverage. Its point forecast remains eligible.",
@@ -163,6 +167,8 @@ def _summary_text(
             set(table["round_id"].astype(str)),
             key=_round_sort_key,
         )
+        if fixed and completed_rounds:
+            completed_rounds = [confirmation_span(completed_rounds)]
         lines.extend(
             [
                 f"Completed rounds included: {', '.join(completed_rounds) if completed_rounds else 'none'}",
@@ -200,7 +206,8 @@ def _summary_text(
                         matches &= table.round_id.isin([r for r, d in strategy_decisions.items() if d.get("viability_strategy") == strategy])
                     scored_rounds = sorted(table.loc[matches, "round_number"].unique())
                     if scored_rounds:
-                        cohort += " (" + round_span(scored_rounds) + ")"
+                        span = confirmation_span(scored_rounds) if fixed else round_span(scored_rounds)
+                        cohort += f" ({span})"
                 interval = "next-batch interval" if case.interval_type == "future_batch" else "historical scoring band (previous coverage basis)"
                 lines.append(f"{cohort}, {interval}: {case.n_covered}/{case.n_scored} ({case.coverage:.1%}). "
                              f"Mean width {case.mean_width:.2f} pp. Mean interval score {case.mean_interval_score:.2f} pp.")
@@ -210,7 +217,7 @@ def _summary_text(
         formal = bool(table.iloc[0]["formal_cohort"]) if not table.empty else False
         lines.extend(
             [
-                f"Round: {round_id}",
+                confirmation_span([round_id]) if fixed and not table.empty else f"Round: {round_id}",
                 f"Provenance classification: {provenance}",
                 f"Formal cohort: {'yes' if formal else 'no'}",
                 "",

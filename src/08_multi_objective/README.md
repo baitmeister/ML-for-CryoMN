@@ -1,5 +1,11 @@
 # CryoMN v2 Multi-Objective Workflow
 
+**Round 22 was the last optimization round.** Confirmation Rounds 1 and 2
+use [fixed worksheets](../../docs/Confirmation%20Rounds/README.md) and
+[`run_confirmation.py`](03_run_round/run_confirmation.py) for diagnostics and
+evaluation. Both use forecasts frozen through Round 22. The Confirmation Rounds
+runner skips Stage 02 and archives results under `results/confirmation_v2/`.
+
 This lane is intentionally separated from the legacy viability-only pipeline.
 Only numbered directories contain executable workflow stages. Non-executable
 implementation code lives in `helper/`.
@@ -484,7 +490,7 @@ used to establish confirmation roles are included among the frozen selection inp
 |-------|---------|---------|
 | 01 | Build the v2 database from legacy viability evidence. | [`01_build_database`](01_build_database/README.md) |
 | 02 | Select the next wet-lab candidate set and freeze its proposal artifacts. | [`02_select_candidates`](02_select_candidates/README.md) |
-| 03 | Validate and archive the completed worksheet, ingest results, generate round reports, and roll over to the next slate. | [`03_run_round`](03_run_round/README.md) |
+| 03 | Ingest optimization worksheets through Round 22. Use the Confirmation Rounds runner afterwards. | [`03_run_round`](03_run_round/README.md) |
 | 04 | Regenerate read-only round or cumulative prospective reports on demand. | [`04_report_campaign`](04_report_campaign/README.md) |
 
 ## Selector Outputs
@@ -529,8 +535,9 @@ optimizer mode, fallback status, and qLogNEHVI diagnostics for reproducibility.
 
 ## Round-Scoped Artifacts
 
-`results/multi_objective_v2/next_round/` is the active operator workspace.
-Only `next_round/next_round_candidates.csv` is edited during a wet-lab round.
+The optimization workspace `results/multi_objective_v2/next_round/` ended
+with Round 22. For the Confirmation Rounds, edit the round-specific `Results.csv` in
+`docs/Confirmation Rounds/`.
 
 Each round also has a read-only-by-convention archive:
 
@@ -572,6 +579,10 @@ To lift a temporary restriction on an ingredient, remove its
 
 ## Simple Loop
 
+Historical optimization workflow only. Round 22 used `--skip-generate` to close
+the campaign. The [Confirmation Rounds workflow](../../docs/Confirmation%20Rounds/README.md)
+uses a separate entry point for all later measurements.
+
 Initial start:
 
 ```bash
@@ -599,7 +610,7 @@ same round.
 
 ## What To Fill In The CSV
 
-Fill only
+For historical optimization rounds, the editable file was
 `results/multi_objective_v2/next_round/next_round_candidates.csv`. Do not edit
 archived proposal or completed files, and do not edit `formulation_id` or
 `candidate_id`.

@@ -14,6 +14,7 @@ from .evaluation_metrics import (
 )
 from .forecast_diagnostics import VIABILITY, full_mechanics_forecasts
 from .registry import load_registry
+from .round_labels import confirmation_span, is_confirmation
 
 ENDPOINTS=['viability_percent','critical_axial_load_N_per_needle','intact_patch_formation_pass']
 
@@ -100,10 +101,10 @@ def diagnostic_inputs(table):
     return frames,paired,table.loc[table.panel.eq('progress')],table.loc[table.panel.eq('r2')]
 
 
-def write_diagnostics(inputs,directory,prefix='',context='Current evidence'):
+def write_diagnostics(inputs,directory,prefix='',context='Current evidence', *, confirmation=False):
     prefix = prefix.rstrip('_')+'_' if prefix else ''
     source=diagnostic_source(*inputs)
-    figures=plots.diagnostic_figures(*inputs,context=context)
+    figures=plots.diagnostic_figures(*inputs,context=context,confirmation=confirmation)
     generated=[]
     for index,fig in enumerate(figures,1):
         generated+=write_plot(fig,source,directory,prefix+f'diagnostics_{index}',context)
@@ -157,8 +158,15 @@ def write_prospective(observations,table,metrics,candidates,directory,context,
     timeline['production_strategy']=timeline.round_id.map(lambda r: decisions.get(r, {}).get('viability_strategy', 'current'))
     timeline['strategy_decision_id']=timeline.round_id.map(lambda r: decisions.get(r, {}).get('decision_id', 'historical_current'))
     trust = _trust_plot_source(table, decisions)
+    fixed = is_confirmation(decisions)
+    if fixed:
+        trust["selection"] = "fixed_confirmation"
+        timeline["selection"] = "fixed_confirmation"
+        timeline["training_cutoff"] = timeline.round_id.map(lambda r: decisions[r]["training_cutoff"])
+        cutoff = ", ".join(f"Round {int(r.removeprefix('ROUND_'))}" for r in timeline.training_cutoff.unique())
+        context = f"{confirmation_span(timeline.round_id.unique())} | Forecasts frozen through {cutoff}"
     displayed = timeline.loc[timeline.strategy_decision_id.ne('historical_current'), ['round_id', 'strategy_decision_id']].drop_duplicates()
-    if not displayed.empty:
+    if not fixed and not displayed.empty:
         spans = [round_span(group.round_id.str.removeprefix("ROUND_")) + " " + decision
                  for decision, group in displayed.groupby("strategy_decision_id", sort=False)]
         context += " | Recorded GP decisions " + ", ".join(spans)

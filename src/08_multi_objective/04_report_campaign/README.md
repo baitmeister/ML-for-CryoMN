@@ -1,13 +1,25 @@
 # Stage 04 — Prospective Campaign Reports
 
+The optimization archive ends at Round 22. To regenerate diagnostics and
+evaluations for [Confirmation Rounds](../../../docs/Confirmation%20Rounds/README.md)
+from their committed evidence, run this command from the repository root.
+
+```sh
+python3 src/08_multi_objective/03_run_round/run_confirmation.py --reports-only
+```
+
+The runner reuses the reporting functions below and pools results from the
+Confirmation Rounds only under `results/confirmation_v2/reports/`. Use
+`report_campaign.py` for the historical campaign through Round 22.
+
 This read-only reporting stage evaluates archived proposal-time predictions
 against normalized measurements in `observations.csv`. It never retrains a
 model and does not update formulations, observations, proposals, or the active
 candidate worksheet.
 
 Round 1 is labelled `reconstructed`, Round 2 is
-`migration_frozen_supplementary`, and Round 3 onward is the locked formal
-prospective cohort. The primary metric is pooled formal Round 3+ viability MAE.
+`migration_frozen_supplementary`, and Rounds 3–22 form the locked formal
+prospective cohort. The primary metric is pooled formal Round 3–22 viability MAE.
 Cross-validated model diagnostics remain separate from these prospective
 results.
 
@@ -133,7 +145,7 @@ figures from the archived forecasts and completed measurements. Timing of
 forecast freezing determines whether an evaluation is prospective. The
 40%-measured-viability split was chosen after inspecting the Round 13–18 parity
 plot. Keep the split and ±10 pp tolerance fixed when checking later discovery
-rounds. Report the separate Pareto confirmation as its own validation result.
+rounds. Report the Confirmation Rounds separately from discovery.
 
 ## Selected plotting suite
 

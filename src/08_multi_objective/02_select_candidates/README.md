@@ -1,5 +1,8 @@
 # Stage 02: Select Candidates
 
+**Selection ended with Round 22.** Both [Confirmation Rounds](../../../docs/Confirmation%20Rounds/README.md)
+use fixed recipes for evaluation. Skip this stage for the Confirmation Rounds.
+
 ## Purpose
 
 Stage 02 generates and scores the candidate pool, resolves the evidence-gated
