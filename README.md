@@ -95,6 +95,23 @@ of the legacy wet-lab viability noise. Change this in
 `config_v2/optimization.yaml` or pass `--viability-noise` to Stage 03 for a
 single import.
 
+**Literature concentrations (post hoc).** An [analysis-only CSV](data/post_hoc/formulations_corrected.csv)
+revises 71 concentrations in 61 of 198 literature formulations after review of
+units, stock dilutions and study groups. Some values were inferred from the
+reported methods. With the original selections held fixed, estimated viability
+mean absolute error across Rounds 3–22 fell from 19.58 to 19.41 percentage
+points (−17 basis points, 227 forecasts). The change came from Rounds 3–10
+(−41 basis points). Individual production forecasts shifted by up to 17.09
+percentage points.
+
+For Rounds 11–22, error fell by 65 basis points for the mixed-source comparator
+and stayed unchanged for the campaign-only production model. Round 22
+cross-validation error rose by 24 basis points with the same formulation-ID
+folds. In the separate Rounds 3–9 audit, error fell by 33 basis points for the
+mixed model and rose by 36 for the legacy correction model. The production
+database, measured outcomes, archived prospective scores and both Confirmation
+Rounds remain unchanged.
+
 The v2 lane treats transferred data as viability-only evidence, uses
 `intact_patch_formation_pass` as the mechanical screening gate, and optimizes
 viability with `critical_axial_load_N_per_needle`.
