@@ -1,13 +1,13 @@
 ﻿round,slot,recipe,mL,file_order_1,file_order_2,viability_1_pct,viability_2_pct,viability_3_pct,viability_4_pct,intact_pass,instron_file_1,needles_1,instron_file_2,needles_2,cell_batch_id,preparation_id,missing_reason,notes,formulation_id
-1,1,DMSO 2.5% v/v + sucrose 100,3,1,7,,,,,,,100,,100,,,,,reference_b5a5b7b1176f
-1,2,glycerol 490.01 + acetamide 176.61,3,2,8,,,,,,,100,,100,,,,,v2_73a98ba6a931
-1,3,glycerol 264.62 + glucose 115.42 + creatine 15.26,3,3,9,,,,,,,100,,100,,,,,v2_ef1651db5234
-1,4,ectoin 91.20 + EG 637.38 + FBS 8.041%,3,4,10,,,,,,,100,,100,,,,,v2_12171dbe9aaa
-1,5,PG 818.87 + raffinose 300.00,3,5,11,,,,,,,100,,100,,,,,v2_e76190d61298
-1,6,glycerol 559.48,3,6,12,,,,,,,100,,100,,,,,v2_1141dd31cacb
-1,7,glycerol 549.73 + acetamide 323.42,1,,,,,,,,,,,,,,,,v2_f41acb9cf9bf
-1,8,EG 889.55 + FBS 5.731%,1,,,,,,,,,,,,,,,,v2_0fdef56ce70f
-1,9,ectoin 123.13 + EG 782.46 + FBS 8.955%,1,,,,,,,,,,,,,,,,v2_0fcc1f381661
-1,10,ectoin 146.96 + EG 1129.47 + HSA 2.751%,1,,,,,,,,,,,,,,,,v2_d761a257b9cf
-1,11,glucose 115.20 + creatine 27.26,1,,,,,,,,,,,,,,,,v2_9c1d4469053a
-1,12,glycerol 475.95 + raffinose 43.69,1,,,,,,,,,,,,,,,,v2_a9b18c305205
+1,1,DMSO 2.5% v/v + sucrose 100,3,1,7,40.68,53.81,45.83,44.91,pass,raw/CR1_1.csv,100,raw/CR1_7.csv,100,,,,,reference_b5a5b7b1176f
+1,2,glycerol 490.01 + acetamide 176.61,3,2,8,24.07,20.63,13.32,16.95,pass,raw/CR1_2.csv,100,raw/CR1_8.csv,100,,,,,v2_73a98ba6a931
+1,3,glycerol 264.62 + glucose 115.42 + creatine 15.26,3,3,9,29.28,24.85,17.99,17.10,pass,raw/CR1_3.csv,100,raw/CR1_9.csv,100,,,,,v2_ef1651db5234
+1,4,ectoin 91.20 + EG 637.38 + FBS 8.041%,3,4,10,66.17,63.85,60.38,60.75,pass,raw/CR1_4.csv,100,raw/CR1_10.csv,100,,,,,v2_12171dbe9aaa
+1,5,PG 818.87 + raffinose 300.00,3,5,11,36.88,40.53,26.20,32.92,pass,raw/CR1_5.csv,100,raw/CR1_11.csv,100,,,,,v2_e76190d61298
+1,6,glycerol 559.48,3,6,12,0.84,0.35,0.54,1.56,pass,raw/CR1_6.csv,100,raw/CR1_12.csv,100,,,,,v2_1141dd31cacb
+1,7,glycerol 549.73 + acetamide 323.42,1,,,22.45,23.85,19.12,22.88,pass,,,,,,,,,v2_f41acb9cf9bf
+1,8,EG 889.55 + FBS 5.731%,1,,,42.19,51.08,48.74,41.06,pass,,,,,,,,,v2_0fdef56ce70f
+1,9,ectoin 123.13 + EG 782.46 + FBS 8.955%,1,,,63.97,68.09,67.33,69.64,pass,,,,,,,,,v2_0fcc1f381661
+1,10,ectoin 146.96 + EG 1129.47 + HSA 2.751%,1,,,66.43,66.45,72.05,71.53,pass,,,,,,,,,v2_d761a257b9cf
+1,11,glucose 115.20 + creatine 27.26,1,,,20.44,22.67,20.23,19.45,pass,,,,,,,,,v2_9c1d4469053a
+1,12,glycerol 475.95 + raffinose 43.69,1,,,27.37,23.12,30.21,21.96,pass,,,,,,,,,v2_a9b18c305205
